@@ -12,6 +12,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.log4j.Logger;
+import org.eclipse.jdt.core.JavaCore;
 import org.eclipse.jdt.core.dom.AST;
 import org.eclipse.jdt.core.dom.ASTParser;
 import org.eclipse.jdt.core.dom.CompilationUnit;
@@ -57,7 +58,7 @@ public class JavaToGraphviz {
     
     // options
     Map<String, String> options; // @TODO enum -> string 
-    int astParserLevel = JLS11;
+    int astParserLevel = JLS17;
     String format = "dot";
     String baseCssUrl = "JavaToGraphviz-base.css";
     List<String> userCssUrls = null;
@@ -113,6 +114,21 @@ public class JavaToGraphviz {
     /** Java Language Specification, Java SE 16 Edition (JLS16). Java SE 16 (aka JDK 16). */
     public static final int JLS16 = AST.JLS16; // 16;
 
+    /** Java Language Specification, Java SE 17 Edition (JLS17). Java SE 17 (aka JDK 17). */
+    public static final int JLS17 = AST.JLS17; // 17;
+
+    /** Java Language Specification, Java SE 18 Edition (JLS18). Java SE 18 (aka JDK 18). */
+    public static final int JLS18 = AST.JLS18; // 18;
+
+    /** Java Language Specification, Java SE 19 Edition (JLS19). Java SE 19 (aka JDK 19). */
+    public static final int JLS19 = AST.JLS19; // 19;
+
+    /** Java Language Specification, Java SE 20 Edition (JLS20). Java SE 20 (aka JDK 20). */
+    public static final int JLS20 = AST.JLS20; // 20;
+
+    /** Java Language Specification, Java SE 21 Edition (JLS21). Java SE 21 (aka JDK 21). */
+    public static final int JLS21 = AST.JLS21; // 21;
+
     
     // see https://stackoverflow.com/questions/47146706/how-do-i-associate-svg-elements-generated-by-graphviz-to-elements-in-the-dot-sou
     
@@ -161,6 +177,13 @@ public class JavaToGraphviz {
 		ASTParser parser = ASTParser.newParser(astParserLevel); 
 		parser.setSource(src.toCharArray());
 		parser.setKind(ASTParser.K_COMPILATION_UNIT);
+
+		// the AST level only determines which node types we're allowed to create; the compiler
+		// options determine which language features the parser will accept. Without these, newer
+		// syntax (switch expressions, text blocks, records, ...) is silently recovered into something else.
+		Map<String, String> compilerOptions = new HashMap<>();
+		JavaCore.setComplianceOptions(getComplianceVersion(astParserLevel), compilerOptions);
+		parser.setCompilerOptions(compilerOptions);
 
 		cu = (CompilationUnit) parser.createAST(null);
 		
@@ -281,6 +304,19 @@ public class JavaToGraphviz {
         this.format = format;
     }
 
+    /** Returns the compiler compliance level ( as understood by JavaCore.setComplianceOptions() )
+     * that corresponds to an AST.JLSxx level.
+     */
+    @SuppressWarnings("deprecation")
+    static String getComplianceVersion(int astLevel) {
+        if (astLevel <= JLS2) { return "1.4"; }
+        if (astLevel == JLS3) { return "1.5"; }
+        if (astLevel == JLS4) { return "1.7"; }
+        if (astLevel == JLS8) { return "1.8"; }
+        // JLS9 onwards the constants match the java version number
+        return String.valueOf(astLevel);
+    }
+
     public void setSourceVersion(String sourceVersion) {
         switch (sourceVersion) {
             // up until 1.5 sun maintained a fairly normal version numbering scheme
@@ -321,6 +357,16 @@ public class JavaToGraphviz {
                 astParserLevel = JLS15; break;
             case "16":
                 astParserLevel = JLS16; break;
+            case "17":
+                astParserLevel = JLS17; break;
+            case "18":
+                astParserLevel = JLS18; break;
+            case "19":
+                astParserLevel = JLS19; break;
+            case "20":
+                astParserLevel = JLS20; break;
+            case "21":
+                astParserLevel = JLS21; break;
             default:
                 throw new IllegalArgumentException("Unknown source version '" + sourceVersion + "'");
         }

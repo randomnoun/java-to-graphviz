@@ -5,11 +5,14 @@ import java.util.Collections;
 import java.util.List;
 
 import org.apache.log4j.Logger;
+import org.eclipse.jdt.core.dom.AST;
 import org.eclipse.jdt.core.dom.ASTNode;
+import org.eclipse.jdt.core.dom.AbstractTypeDeclaration;
 import org.eclipse.jdt.core.dom.AnonymousClassDeclaration;
 import org.eclipse.jdt.core.dom.ArrayAccess;
 import org.eclipse.jdt.core.dom.ArrayCreation;
 import org.eclipse.jdt.core.dom.ArrayInitializer;
+import org.eclipse.jdt.core.dom.AssertStatement;
 import org.eclipse.jdt.core.dom.Assignment;
 import org.eclipse.jdt.core.dom.BooleanLiteral;
 import org.eclipse.jdt.core.dom.BreakStatement;
@@ -23,6 +26,7 @@ import org.eclipse.jdt.core.dom.ConstructorInvocation;
 import org.eclipse.jdt.core.dom.ContinueStatement;
 import org.eclipse.jdt.core.dom.DoStatement;
 import org.eclipse.jdt.core.dom.EnhancedForStatement;
+import org.eclipse.jdt.core.dom.EnumDeclaration;
 import org.eclipse.jdt.core.dom.Expression;
 import org.eclipse.jdt.core.dom.ExpressionStatement;
 import org.eclipse.jdt.core.dom.FieldAccess;
@@ -30,35 +34,45 @@ import org.eclipse.jdt.core.dom.ForStatement;
 import org.eclipse.jdt.core.dom.IfStatement;
 import org.eclipse.jdt.core.dom.InfixExpression;
 import org.eclipse.jdt.core.dom.InfixExpression.Operator;
+import org.eclipse.jdt.core.dom.Initializer;
 import org.eclipse.jdt.core.dom.InstanceofExpression;
 import org.eclipse.jdt.core.dom.LabeledStatement;
 import org.eclipse.jdt.core.dom.LambdaExpression;
 import org.eclipse.jdt.core.dom.MethodDeclaration;
 import org.eclipse.jdt.core.dom.MethodInvocation;
 import org.eclipse.jdt.core.dom.MethodReference;
+import org.eclipse.jdt.core.dom.Modifier;
 import org.eclipse.jdt.core.dom.Name;
 import org.eclipse.jdt.core.dom.NumberLiteral;
 import org.eclipse.jdt.core.dom.ParenthesizedExpression;
+import org.eclipse.jdt.core.dom.PatternInstanceofExpression;
 import org.eclipse.jdt.core.dom.PostfixExpression;
 import org.eclipse.jdt.core.dom.PrefixExpression;
+import org.eclipse.jdt.core.dom.RecordDeclaration;
 import org.eclipse.jdt.core.dom.ReturnStatement;
 import org.eclipse.jdt.core.dom.SingleVariableDeclaration;
+import org.eclipse.jdt.core.dom.Statement;
 import org.eclipse.jdt.core.dom.StringLiteral;
 import org.eclipse.jdt.core.dom.SuperConstructorInvocation;
 import org.eclipse.jdt.core.dom.SuperFieldAccess;
 import org.eclipse.jdt.core.dom.SuperMethodInvocation;
 import org.eclipse.jdt.core.dom.SwitchCase;
+import org.eclipse.jdt.core.dom.SwitchExpression;
 import org.eclipse.jdt.core.dom.SwitchStatement;
 import org.eclipse.jdt.core.dom.SynchronizedStatement;
+import org.eclipse.jdt.core.dom.TextBlock;
 import org.eclipse.jdt.core.dom.ThisExpression;
+import org.eclipse.jdt.core.dom.ThrowStatement;
 import org.eclipse.jdt.core.dom.TryStatement;
 import org.eclipse.jdt.core.dom.Type;
 import org.eclipse.jdt.core.dom.TypeDeclaration;
+import org.eclipse.jdt.core.dom.TypeDeclarationStatement;
 import org.eclipse.jdt.core.dom.TypeLiteral;
 import org.eclipse.jdt.core.dom.VariableDeclarationExpression;
 import org.eclipse.jdt.core.dom.VariableDeclarationFragment;
 import org.eclipse.jdt.core.dom.VariableDeclarationStatement;
 import org.eclipse.jdt.core.dom.WhileStatement;
+import org.eclipse.jdt.core.dom.YieldStatement;
 import org.eclipse.jdt.internal.core.manipulation.dom.ASTResolving;
 
 import com.randomnoun.build.javaToGraphviz.dag.Dag;
@@ -114,11 +128,17 @@ public class ControlFlowEdger {
 	public List<ExitEdge> addEdges(Dag dag, DagNode node, LexicalScope scope) {
 	    
 	    // guess most of these can contain expressions as well. argh.
-	    if (node.type.equals("TypeDeclaration")) {
+	    if (node.type.equals("TypeDeclaration") ||
+	        node.type.equals("EnumDeclaration") ||
+	        node.type.equals("RecordDeclaration")) {
 	        return addTypeDeclarationEdges(dag, node, scope);
 	        
+	    } else if (node.type.equals("TypeDeclarationStatement")) {
+	        return addTypeDeclarationStatementEdges(dag, node, scope);
 	    } else if (node.type.equals("MethodDeclaration")) {
 	        return addMethodDeclarationEdges(dag, node, scope);
+	    } else if (node.type.equals("Initializer")) {
+	        return addInitializerEdges(dag, node, scope);
 	    } else if (node.type.equals("VariableDeclarationFragment")) {
 	        // instance variables; ignore for now
 	        ExitEdge e = new ExitEdge();
@@ -154,6 +174,10 @@ public class ControlFlowEdger {
             return addReturnEdges(dag, node, scope);
         } else if (node.type.equals("Throw")) {
             return addThrowEdges(dag, node, scope);
+        } else if (node.type.equals("Yield")) {
+            return addYieldEdges(dag, node, scope);
+        } else if (node.type.equals("Assert")) {
+            return addAssertEdges(dag, node, scope);
         } else if (node.type.equals("CatchClause")) {
             return addCatchClauseEdges(dag, node, scope);
         } else if (node.type.equals("Labeled")) {
@@ -171,8 +195,7 @@ public class ControlFlowEdger {
 
         // goto will be considered tedious if I have to do that. ho ho ho.
             
-        } else if (node.type.equals("Assert") ||
-          node.type.equals("Empty") ||
+        } else if (node.type.equals("Empty") ||
           node.type.equals("comment") || // lower-case c for nodes created from gv comments 
           node.type.equals("QualifiedName") ||
           node.type.equals("SimpleName") // names in the package declaration trigger this
@@ -281,9 +304,15 @@ public class ControlFlowEdger {
     
     
     private List<ExitEdge> addTypeDeclarationEdges(Dag dag, DagNode typeNode, LexicalScope scope) {
-        TypeDeclaration td = (TypeDeclaration) typeNode.astNode;
+        AbstractTypeDeclaration td = (AbstractTypeDeclaration) typeNode.astNode; // class, interface, enum or record
         // method.label = "method " + md.getName();
-        if (td.isInterface()) {
+        if (td instanceof EnumDeclaration) {
+            typeNode.classes.add("enum");
+            typeNode.gvAttributes.put("className", td.getName().toString());
+        } else if (td instanceof RecordDeclaration) {
+            typeNode.classes.add("record");
+            typeNode.gvAttributes.put("className", td.getName().toString());
+        } else if (((TypeDeclaration) td).isInterface()) {
             typeNode.classes.add("interface");
             typeNode.gvAttributes.put("interfaceName", td.getName().toString());
         } else {
@@ -308,7 +337,33 @@ public class ControlFlowEdger {
         
     }
     
-	// draw lines from each statement to each other, with an artifical node at the end
+	    // a local class declaration e.g. a class declared inside a method body.
+    // declaring a class doesn't do anything at runtime, so control flow passes straight through this statement;
+    // the members of the class are drawn in the same way as they would be for any other class.
+    private List<ExitEdge> addTypeDeclarationStatementEdges(Dag dag, DagNode statementNode, LexicalScope scope) {
+        TypeDeclarationStatement tds = (TypeDeclarationStatement) statementNode.astNode;
+        DagNode declarationDag = getDagChild(statementNode.children, tds.getDeclaration(), null);
+
+        addTypeDeclarationEdges(dag, declarationDag, scope);
+
+        // add a transparent edge to each member declared in the class so that the statement appears above them.
+        // ( only members that are drawn; abstract methods have no body and so no nodes )
+        AbstractTypeDeclaration atd = (AbstractTypeDeclaration) declarationDag.astNode;
+        for (DagNode memberDag : getDagChildren(declarationDag.children, atd.bodyDeclarations(), null)) {
+            boolean isDrawn = memberDag.astNode instanceof Initializer ||
+              (memberDag.astNode instanceof MethodDeclaration && ((MethodDeclaration) memberDag.astNode).getBody() != null);
+            if (isDrawn) {
+                DagEdge de = addEdge(statementNode, memberDag);
+                de.classes.add("localTypeDeclaration");
+            }
+        }
+
+        ExitEdge e = new ExitEdge();
+        e.n1 = statementNode;
+        return Collections.singletonList(e);
+    }
+
+    // draw lines from each statement to each other, with an artifical node at the end
     // that all the thrown exceptions throw to, and that all the return statements return to.
     // 
     // methods don't have any edges leaving them, but we add one anyway so that we can layout
@@ -318,8 +373,26 @@ public class ControlFlowEdger {
         // method.label = "method " + md.getName();
         method.gvAttributes.put("methodName",  md.getName().toString());
         
-        // last child is the block
-        DagNode methodBlock = method.children.get(method.children.size() - 1);
+                if (md.getBody() == null) {
+            // abstract, native and interface methods have no body, and hence no control flow
+            ExitEdge e = new ExitEdge();
+            e.n1 = method;
+            return Collections.singletonList(e);
+        }
+        DagNode methodBlock = getDagChild(method.children, md.getBody(), null);
+        return addBodyDeclarationEdges(dag, method, methodBlock);
+    }
+
+    // static and instance initializer blocks are drawn in the same way as methods
+    private List<ExitEdge> addInitializerEdges(Dag dag, DagNode initializerNode, LexicalScope scope) {
+        Initializer init = (Initializer) initializerNode.astNode;
+        initializerNode.gvAttributes.put("methodName", Modifier.isStatic(init.getModifiers()) ? "static initializer" : "instance initializer");
+        DagNode initializerBlock = getDagChild(initializerNode.children, init.getBody(), null);
+        return addBodyDeclarationEdges(dag, initializerNode, initializerBlock);
+    }
+
+    // the part of methods and initializers that's the same
+    private List<ExitEdge> addBodyDeclarationEdges(Dag dag, DagNode method, DagNode methodBlock) {
         addEdge(method, methodBlock);
         
         LexicalScope lexicalScope = new LexicalScope(); 
@@ -443,6 +516,11 @@ public class ControlFlowEdger {
         return Collections.emptyList();
     }
 
+    private boolean isLoop(Statement s) {
+        return s instanceof ForStatement || s instanceof EnhancedForStatement ||
+          s instanceof WhileStatement || s instanceof DoStatement;
+    }
+
     private List<ExitEdge> addLabeledStatementEdges(Dag dag, DagNode labeledStatementNode, LexicalScope scope) {
         // remember this statement in the lexical scope so we can break/continue to it
         
@@ -454,10 +532,20 @@ public class ControlFlowEdger {
 
         c.javaLabel = label;
         
+        // loops register themselves as the target of labelled breaks and continues, but other labelled statements
+        // ( e.g. a labelled block ) need a scope to collect the breaks that leave them early
+        LexicalScope labeledScope = null;
+        if (label != null && !isLoop(ls.getBody())) {
+            labeledScope = scope.newLabeledScope(label);
+        }
+
         List<ExitEdge> lsPrevNodes = addEdges(dag, c, scope);
         
         List<ExitEdge> prevNodes = new ArrayList<ExitEdge>();
         prevNodes.addAll(lsPrevNodes); // Y branch
+        if (labeledScope != null) {
+            prevNodes.addAll(labeledScope.breakEdges);
+        }
         
         return prevNodes;
     }
@@ -494,19 +582,92 @@ public class ControlFlowEdger {
 
     // a throw will add an edge to throwEdges only 
     // (and returns an empty list as we won't have a normal exit edge)
-    private List<ExitEdge> addThrowEdges(Dag dag, DagNode breakNode, LexicalScope scope) {
-        ExitEdge e = new ExitEdge();
+    private List<ExitEdge> addThrowEdges(Dag dag, DagNode throwNode, LexicalScope scope) {
+        ThrowStatement ts = (ThrowStatement) throwNode.astNode;
+        DagNode expressionDag = getDagChild(throwNode.children, ts.getExpression(), null);
+
+        // the exception is created before it is thrown, so hoist the expression above the throw node, as for a return
+        ExitEdge e;
+        if (expressionDag != null) {
+            Rejigger rejigger = hoistNode(dag, throwNode, expressionDag);
+            List<ExitEdge> prevNodes = addExpressionEdges(dag, expressionDag, scope);
+            prevNodes = rejigger.unhoistNode(dag, prevNodes);
+            if (prevNodes.size() != 1) { throw new IllegalStateException("expected 1 exitEdge"); }
+            e = prevNodes.get(0);
+        } else {
+            e = new ExitEdge();
+            e.n1 = throwNode;
+        }
         // e.label = "throw";
-        e.n1 = breakNode;
         // e.gvAttributes.put("color", "purple");
         e.classes.add("throw");
         scope.throwEdges.add(e);
         return Collections.emptyList();
     }
-    
 
+    // a yield will add an edge to the yieldEdges of the enclosing switch expression only
+    // (and returns an empty list as we won't have a normal exit edge)
+    private List<ExitEdge> addYieldEdges(Dag dag, DagNode yieldNode, LexicalScope scope) {
+        if (scope.yieldEdges == null) {
+            throw new IllegalStateException("yield encountered outside of switch expression");
+        }
+        YieldStatement ys = (YieldStatement) yieldNode.astNode;
+        DagNode expressionDag = getDagChild(yieldNode.children, ys.getExpression(), null);
 
-    
+        // the value is evaluated before the yield, so hoist the expression above the yield node, as for a return
+        Rejigger rejigger = hoistNode(dag, yieldNode, expressionDag);
+        List<ExitEdge> prevNodes = addExpressionEdges(dag, expressionDag, scope);
+        prevNodes = rejigger.unhoistNode(dag, prevNodes);
+        if (prevNodes.size() != 1) { throw new IllegalStateException("expected 1 exitEdge"); }
+
+        ExitEdge e = prevNodes.get(0);
+        e.classes.add("yield");
+        if (ys.isImplicit()) {
+            // the expression body of a rule-style case ( case x -> y; ) is an implicit yield
+            yieldNode.classes.add("implicit");
+        }
+        scope.yieldEdges.add(e);
+        return Collections.emptyList();
+    }
+
+    // an assert either continues on to the next statement, or throws an AssertionError
+    // after evaluating the message ( if there is one ).
+    private List<ExitEdge> addAssertEdges(Dag dag, DagNode assertNode, LexicalScope scope) {
+        AssertStatement as = (AssertStatement) assertNode.astNode;
+        DagNode exprDag = getDagChild(assertNode.children, as.getExpression(), null);
+        DagNode messageDag = getDagChild(assertNode.children, as.getMessage(), null);
+
+        // the condition is evaluated before the assert node, as for an 'if'
+        Rejigger rejigger = hoistNode(dag, assertNode, exprDag);
+        List<ExitEdge> ee = addExpressionEdges(dag, exprDag, scope);
+        /*List<ExitEdge> prevNodes =*/ rejigger.unhoistNode(dag, ee); // create exit edges below
+
+        // N branch
+        if (messageDag != null) {
+            DagEdge falseEdge = addEdge(assertNode, messageDag);
+            falseEdge.classes.add("assert");
+            falseEdge.classes.add("false");
+            for (ExitEdge e : addExpressionEdges(dag, messageDag, scope)) {
+                e.classes.add("throw");
+                scope.throwEdges.add(e);
+            }
+        } else {
+            ExitEdge e = new ExitEdge();
+            e.n1 = assertNode;
+            e.classes.add("assert");
+            e.classes.add("false");
+            e.classes.add("throw");
+            scope.throwEdges.add(e);
+        }
+
+        // Y branch
+        ExitEdge e = new ExitEdge();
+        e.n1 = assertNode;
+        e.classes.add("assert");
+        e.classes.add("true");
+        return Collections.singletonList(e);
+    }
+
 	// draw branches from this block to then/else blocks
 	// exit edges are combined exit edges of both branches
 	private List<ExitEdge> addIfEdges(Dag dag, DagNode ifNode, LexicalScope scope) {
@@ -681,15 +842,20 @@ public class ControlFlowEdger {
     private List<ExitEdge> addForEdges(Dag dag, DagNode forNode, LexicalScope scope) {
         // draw the edges
         ForStatement fs = (ForStatement) forNode.astNode;
-        
+
         List<DagNode> initialiserDags = getDagChildren(forNode.children, fs.initializers(), "initialiser");
         DagNode exprDag = getDagChild(forNode.children, fs.getExpression(), "expression");
         List<DagNode> updaterDags = getDagChildren(forNode.children, fs.updaters(), "updater");
         DagNode repeatingBlock = getDagChild(forNode.children, fs.getBody(), null);
 
+        // the expression is optional. If it's missing ( e.g. 'for (;;)' ) then the loop only ends
+        // when something breaks out of it, and the forNode is the node we loop back to
+
         // move forStatement node after the initialisation & expression nodes
-        Rejigger rejigger = hoistNode(dag, forNode, initialiserDags.size() == 0 ? exprDag : initialiserDags.get(0));
-        
+        Rejigger rejigger = hoistNode(dag, forNode,
+            initialiserDags.size() > 0 ? initialiserDags.get(0) :
+            exprDag != null ? exprDag : forNode);
+
         // expression is null for method calls within the same object
         List<ExitEdge> prevNodes = null;
         for (DagNode i : initialiserDags) {
@@ -702,31 +868,34 @@ public class ControlFlowEdger {
             prevNodes = addExpressionEdges(dag, i, scope );
         }
 
-        DagEdge firstExpressionEdge = null;
-        if (prevNodes != null) {
-            for (ExitEdge e : prevNodes) {
-                e.n2 = exprDag;
-                addEdge(e);
-                firstExpressionEdge = e;
+        DagNode firstExpressionNode; // this is the node we loop back to
+        if (exprDag != null) {
+            DagEdge firstExpressionEdge = null;
+            if (prevNodes != null) {
+                for (ExitEdge e : prevNodes) {
+                    e.n2 = exprDag;
+                    addEdge(e);
+                    firstExpressionEdge = e;
+                }
             }
+            prevNodes = addExpressionEdges(dag, exprDag, scope);
+            firstExpressionNode = firstExpressionEdge == null ? rejigger.inEdge.n2 : firstExpressionEdge.n2;
+        } else {
+            firstExpressionNode = forNode;
         }
-        prevNodes = addExpressionEdges(dag, exprDag, scope);
-        
-        // this is the node we loop back to
-        DagNode firstExpressionNode = firstExpressionEdge == null ? rejigger.inEdge.n2 : firstExpressionEdge.n2;
         prevNodes = rejigger.unhoistNode(dag, prevNodes);
-        
-        
-        
+
+
+
         DagEdge forTrue = prevNodes.get(0);
         forTrue.classes.add("for");
-        forTrue.classes.add("true");
+        if (exprDag != null) { forTrue.classes.add("true"); }
         forTrue.n2 = repeatingBlock;
         addEdge(forTrue);
-        
+
         LexicalScope newScope = scope.newBreakContinueScope(forNode, firstExpressionNode);
         prevNodes = addEdges(dag, repeatingBlock, newScope);
-        
+
         for (DagNode u : updaterDags) {
             for (ExitEdge e : prevNodes) {
                 e.n2 = u;
@@ -734,22 +903,24 @@ public class ControlFlowEdger {
             }
             prevNodes = addExpressionEdges(dag, u, scope );
         }
-        
+
         for (ExitEdge e : prevNodes) {
             DagEdge backEdge = dag.addBackEdge(e.n1, firstExpressionNode, null); // exprDag
             backEdge.classes.add("for");
         }
-        
+
         prevNodes = new ArrayList<>(); // the entire for
         // prevNodes.addAll(repeatingBlockPrevNodes);  // could add hidden edges here to force the 'after loop' nodes to appear under the for
         prevNodes.addAll(newScope.breakEdges); // forward edges for any breaks inside the for scoped to this for
-        
-        ExitEdge forFalse = new ExitEdge();
-        forFalse.n1 = forNode;
-        forFalse.classes.add("for");
-        forFalse.classes.add("false");
-        prevNodes.add(forFalse);
-        
+
+        if (exprDag != null) {
+            ExitEdge forFalse = new ExitEdge();
+            forFalse.n1 = forNode;
+            forFalse.classes.add("for");
+            forFalse.classes.add("false");
+            prevNodes.add(forFalse);
+        }
+
         return prevNodes;
     }
 
@@ -911,57 +1082,72 @@ public class ControlFlowEdger {
 
            
     
-    // ye olde switch, not whatever they're doing in java 16 these days
-    // actually those might be here as well, just with switchLabeledRules and multiple expressions
+    // switch statements and switch expressions ( which can also have multiple expressions in each case,
+    // and rule-style cases which use '->' instead of ':' and don't fall through to the next case )
     private List<ExitEdge> addSwitchEdges(Dag dag, DagNode switchNode, LexicalScope scope) {
-     // draw the edges
-        SwitchStatement ss = (SwitchStatement) switchNode.astNode;
-        DagNode exprDag = getDagChild(switchNode.children, ss.getExpression(), null);
-        
+        // draw the edges
+        // SwitchStatements and SwitchExpressions are structured the same way, but don't share a superclass
+        boolean isExpression = switchNode.astNode instanceof SwitchExpression;
+        Expression switchExpression;
+        List<?> switchStatements;
+        if (isExpression) {
+            SwitchExpression se = (SwitchExpression) switchNode.astNode;
+            switchExpression = se.getExpression();
+            switchStatements = se.statements();
+        } else {
+            SwitchStatement ss = (SwitchStatement) switchNode.astNode;
+            switchExpression = ss.getExpression();
+            switchStatements = ss.statements();
+        }
+        DagNode exprDag = getDagChild(switchNode.children, switchExpression, null);
+
         // the statements of a switchNode interleaves SwitchCases, statements, and break statements
-        List<DagNode> statementDags = getDagChildren(switchNode.children, ss.statements(), null);
+        List<DagNode> statementDags = getDagChildren(switchNode.children, switchStatements, null);
+
+        // the selector is evaluated outside of the switch expression; the cases are evaluated inside it,
+        // which is where yields are collected
+        LexicalScope selectorScope = scope;
+        if (isExpression) {
+            scope = scope.newSwitchExpressionScope();
+        }
 
         boolean centralSwitch = "true".equals(switchNode.options.get("centralSwitch"));
         List<ExitEdge> prevNodes = new ArrayList<>(); // the entire switch
         List<ExitEdge> casePrevNodes = new ArrayList<>(); // a single case in the switch
         boolean hasDefaultCase = false;
+        boolean ruleCase = false; // is the current case a rule-style ( -> ) case. these don't fall through.
         LexicalScope newScope = null;
-        
+
         if (centralSwitch) {
             // hoist switchNode after the expression nodes
             Rejigger rejigger = hoistNode(dag, switchNode, exprDag);
-            List<ExitEdge> ee = addExpressionEdges(dag, exprDag,  scope);
+            List<ExitEdge> ee = addExpressionEdges(dag, exprDag,  selectorScope);
             rejigger.unhoistNode(dag,  ee); // create exit edges below
             switchNode.classes.add("centralSwitch");
-            
+
             for (DagNode c : statementDags) {
                 if (c.type.equals("SwitchCase")) {
                     SwitchCase sc = (SwitchCase) c.astNode;
-                    // if apiLevel >= AST.JLS14_INTERNAL
-                    // List<DagNode> exprDags = getDagChildren(c.children, sc.expressions(), null);
-                    List<DagNode> exprDags = new ArrayList<>();
-                    if (sc.getExpression() != null) {
-                        exprDags = Collections.singletonList(getDagChild(c.children, sc.getExpression(), null));
-                    };
-                    boolean isDefaultCase = ((SwitchCase) c.astNode).getExpression() == null;
+                    List<DagNode> exprDags = getCaseExpressionDags(c, sc);
+                    boolean isDefaultCase = sc.isDefault();
+                    ruleCase = isRuleCase(sc);
                     c.classes.add("centralSwitch");
-                    
-                    // @TODO switchLabeledRule
-                    
+
                     // close off last case
                     if (newScope != null) {
                         prevNodes.addAll(newScope.breakEdges);
                     }
                     // this starts a new 'break' scope but 'continue's continue to do whatever continues did before.
                     newScope = scope.newBreakScope();
-                    
+
                     List<ExitEdge> exprPrevNodes = new ArrayList<>();
-                    
+
                     if (exprDags.size() > 0) {
                         for (DagNode caseExprDag : exprDags) {
                             DagEdge exprEdge = addEdge(switchNode, caseExprDag);
                             exprEdge.classes.add("switchCase");
-                            exprPrevNodes = new ArrayList<>(addExpressionEdges(dag, caseExprDag, newScope));
+                            // each of the expressions in this case leads into the case
+                            exprPrevNodes.addAll(addExpressionEdges(dag, caseExprDag, newScope));
                             // @TODO link these up with || nodes
                         }
                     }
@@ -973,12 +1159,12 @@ public class ControlFlowEdger {
                         hasDefaultCase = true;
                         exprPrevNodes.add(e);
                     }
-                    
+
                     for (ExitEdge e : exprPrevNodes) {
                         e.n2 = c;
                         addEdge(e);
                     }
-                    
+
                     for (ExitEdge e : casePrevNodes) { // fall-through edges. maybe these should be red instead of the break edges
                         e.n2 = c;
                         addEdge(e);
@@ -986,11 +1172,11 @@ public class ControlFlowEdger {
                         e.classes.add("fallthrough");
                     }
                     casePrevNodes = new ArrayList<>();
-                    
+
                     ExitEdge e = new ExitEdge();
                     e.n1 = c;
                     casePrevNodes.add(e);
-                    
+
                 } else {
                     // any other statement is linked to the previous one, similar to a BlockStatement
                     if (casePrevNodes.size() == 0) {
@@ -1000,30 +1186,29 @@ public class ControlFlowEdger {
                         e.n2 = c;
                         addEdge(e);
                     }
-                    casePrevNodes = addEdges(dag, c, newScope);
+                    casePrevNodes = addSwitchBodyEdges(dag, c, newScope, isExpression);
+                    if (ruleCase) {
+                        // rule-style cases leave the switch rather than falling through to the next case
+                        prevNodes.addAll(casePrevNodes);
+                        casePrevNodes = new ArrayList<>();
+                    }
                 }
             }
-            
+
         } else {
-                
+
             // hoist switchNode after the expression nodes
             Rejigger rejigger = hoistNode(dag, switchNode, exprDag);
-            List<ExitEdge> ee = addExpressionEdges(dag, exprDag,  scope);
+            List<ExitEdge> ee = addExpressionEdges(dag, exprDag,  selectorScope);
             List<ExitEdge> noCasePrevNodes = rejigger.unhoistNode(dag,  ee); // create exit edges below
-            
-            
+
+
             for (DagNode c : statementDags) {
                 if (c.type.equals("SwitchCase")) {
                     SwitchCase sc = (SwitchCase) c.astNode;
-                    // if apiLevel >= AST.JLS14_INTERNAL
-                    // List<DagNode> exprDags = getDagChildren(c.children, sc.expressions(), null);
-                    List<DagNode> exprDags = new ArrayList<>();
-                    if (sc.getExpression() != null) {
-                        exprDags = Collections.singletonList(getDagChild(c.children, sc.getExpression(), null));
-                    };
-                    boolean isDefaultCase = ((SwitchCase) c.astNode).getExpression() == null;
-                    // @TODO switchLabeledRule
-                    
+                    List<DagNode> exprDags = getCaseExpressionDags(c, sc);
+                    ruleCase = isRuleCase(sc);
+
                     // close off last case
                     if (newScope != null) {
                         prevNodes.addAll(newScope.breakEdges);
@@ -1053,15 +1238,15 @@ public class ControlFlowEdger {
                     ce.classes.add("switchCase");
                     ce.classes.add("true");
                     casePrevNodes.add(ce);
-                    
-                    
+
+
                     ExitEdge noCe = new ExitEdge();
                     noCe.n1 = c;
                     noCe.classes.add("switchCase");
                     noCe.classes.add("false");
                     noCasePrevNodes = new ArrayList<>();
                     noCasePrevNodes.add(noCe);
-                    
+
                 } else {
                     // any other statement is linked to the previous one, similar to a BlockStatement
                     if (casePrevNodes.size() == 0) {
@@ -1071,19 +1256,31 @@ public class ControlFlowEdger {
                         e.n2 = c;
                         addEdge(e);
                     }
-                    casePrevNodes = new ArrayList<>(addEdges(dag, c, newScope));
+                    casePrevNodes = new ArrayList<>(addSwitchBodyEdges(dag, c, newScope, isExpression));
+                    if (ruleCase) {
+                        // rule-style cases leave the switch rather than falling through to the next case
+                        prevNodes.addAll(casePrevNodes);
+                        casePrevNodes = new ArrayList<>();
+                    }
                 }
             }
             // @TODO add noCasePrevNodes to casePrevNodes here ?
-            
+
         }
-        
+
         // edges out of the final case are also edges out of the switch
-        prevNodes.addAll(newScope.breakEdges);
+        if (newScope != null) {
+            prevNodes.addAll(newScope.breakEdges);
+        }
         prevNodes.addAll(casePrevNodes);
-        
-        // if there was no 'default' case, then also include an edge from the switchNode
-        if (!hasDefaultCase) {
+
+        if (isExpression) {
+            // switch expressions are exhaustive, so there's no way to skip all of the cases.
+            // The way out of a switch expression is to yield a value ( or fall out of a rule-style case )
+            prevNodes.addAll(scope.yieldEdges);
+
+        } else if (!hasDefaultCase) {
+            // if there was no 'default' case, then also include an edge from the switchNode
             ExitEdge e = new ExitEdge();
             e.n1 = switchNode;
             e.classes.add("switch");
@@ -1093,7 +1290,43 @@ public class ControlFlowEdger {
 
         return prevNodes;
     }
- 
+
+    /** Returns the DagNodes of the expressions in a case, which can be zero ( default ), one ( case x: ) or
+     * many ( case x, y, z: ), depending on the AST level in use. */
+    @SuppressWarnings("deprecation")
+    private List<DagNode> getCaseExpressionDags(DagNode caseDag, SwitchCase sc) {
+        List<?> expressions;
+        if (sc.getAST().apiLevel() >= AST.JLS14) {
+            expressions = sc.expressions();
+        } else {
+            expressions = sc.getExpression() == null ? Collections.emptyList() : Collections.singletonList(sc.getExpression());
+        }
+        return getDagChildren(caseDag.children, expressions, null);
+    }
+
+    /** Adds the edges for a statement within a switch.
+     *
+     * <p>The AST represents the expression body of a rule-style case ( e.g. 'case 1 -> foo();' ) as an implicit yield
+     * statement, even in switch <i>statements</i> where nothing is yielded. In those switches we treat it as the
+     * expression statement that it actually is.
+     */
+    private List<ExitEdge> addSwitchBodyEdges(Dag dag, DagNode c, LexicalScope scope, boolean isInSwitchExpression) {
+        if (!isInSwitchExpression && c.astNode instanceof YieldStatement && ((YieldStatement) c.astNode).isImplicit()) {
+            YieldStatement ys = (YieldStatement) c.astNode;
+            c.type = "ExpressionStatement";
+            c.classes.add("expressionStatement");
+            DagNode eNode = getDagChild(c.children, ys.getExpression(), null);
+            addEdge(c, eNode);
+            return addExpressionEdges(dag, eNode, scope);
+        }
+        return addEdges(dag, c, scope);
+    }
+
+    /** Is this a rule-style case ( case x -> ... ) as opposed to the old-style ( case x: ... ) */
+    private boolean isRuleCase(SwitchCase sc) {
+        return sc.getAST().apiLevel() >= AST.JLS14 && sc.isSwitchLabeledRule();
+    }
+
     /************************************************************************************************
      ************************************************************************************************ 
      ***
@@ -1193,7 +1426,8 @@ public class ControlFlowEdger {
             node.type.equals("NumberLiteral") ||
             node.type.equals("NullLiteral") ||
             node.type.equals("TypeLiteral") || 
-            node.type.equals("StringLiteral")) {
+            node.type.equals("StringLiteral") ||
+            node.type.equals("TextBlock")) {
             return addLiteralExpressionEdges(dag, node, scope);
 
         } else if (node.type.equals("ParenthesizedExpression")) {
@@ -1245,6 +1479,12 @@ public class ControlFlowEdger {
             
         } else if (node.type.equals("LambdaExpression")) {
             return addLambdaExpressionEdges(dag, node, scope);
+
+        } else if (node.type.equals("SwitchExpression")) {
+            return addSwitchEdges(dag, node, scope);
+
+        } else if (node.type.equals("PatternInstanceofExpression")) {
+            return addPatternInstanceofExpressionEdges(dag, node, scope);
             
             
         } else {
@@ -1358,6 +1598,10 @@ public class ControlFlowEdger {
                 break;
             case "StringLiteral": 
                 literalValue = ((StringLiteral) node.astNode).getEscapedValue();
+                break;
+            case "TextBlock":
+                // line terminators in text blocks are normalised to \n, whatever the line endings of the source file are
+                literalValue = ((TextBlock) node.astNode).getEscapedValue().replace("\r\n", "\n").replace('\r', '\n');
                 break;
             default:
                 throw new IllegalStateException("unknown literal " + node.type);
@@ -1874,6 +2118,23 @@ public class ControlFlowEdger {
         return prevNodes;
     }
     
+    // instanceof with a pattern variable e.g. 'o instanceof String s'
+    @SuppressWarnings("deprecation")
+    private List<ExitEdge> addPatternInstanceofExpressionEdges(Dag dag, DagNode node, LexicalScope scope) {
+        PatternInstanceofExpression pie = (PatternInstanceofExpression) node.astNode;
+        DagNode expressionDag = getDagChild(node.children, pie.getLeftOperand(), null);
+
+        // the right operand is a variable declaration, or from java 20 a Pattern which can also be a record pattern
+        ASTNode pattern = pie.getAST().apiLevel() >= AST.JLS20 ? pie.getPattern() : pie.getRightOperand();
+        node.gvAttributes.put("type", pattern.toString());
+
+        // the pattern variable is declared by this expression, but there's nothing to evaluate there
+        Rejigger rejigger = hoistNode(dag, node, expressionDag);
+        List<ExitEdge> prevNodes = addExpressionEdges(dag, expressionDag, scope);
+        prevNodes = rejigger.unhoistNode(dag, prevNodes);
+        return prevNodes;
+    }
+
     private List<ExitEdge> addAssignmentEdges(Dag dag, DagNode node, LexicalScope scope) {
         Assignment a = (Assignment) node.astNode;
         // includes things like += as well
