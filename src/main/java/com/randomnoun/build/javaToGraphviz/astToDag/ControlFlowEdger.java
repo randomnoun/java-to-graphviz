@@ -1315,6 +1315,9 @@ public class ControlFlowEdger {
             YieldStatement ys = (YieldStatement) c.astNode;
             c.type = "ExpressionStatement";
             c.classes.add("expressionStatement");
+            // whether this node is kept was decided as a 'yield' when the node was created; it should follow the
+            // keepNode rules for expression statements instead ( unless a gv comment has asked for it to be kept )
+            c.keepNode = c.hasComment || c.keepNodeMatcher.matches("expressionStatement");
             DagNode eNode = getDagChild(c.children, ys.getExpression(), null);
             addEdge(c, eNode);
             return addExpressionEdges(dag, eNode, scope);
