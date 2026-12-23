@@ -56,6 +56,7 @@ public class JavaToGraphvizTest {
         testStatement("com.example.input.SwitchStatement");
         testStatement("com.example.input.Switcheroo");
         testStatement("com.example.input.SwitchArrow");
+        testStatement("com.example.input.PatternSwitch");
         testStatement("com.example.input.WhileStatement");
         testStatement("com.example.input.ForeverStatement");
         testStatement("com.example.input.LabeledStatements");
@@ -81,6 +82,9 @@ public class JavaToGraphvizTest {
         testStatement("com.example.input.Expressions5");
         testStatement("com.example.input.Expressions6");
         testStatement("com.example.input.Java17Expressions");
+        testStatement("com.example.input.UnnamedVariables");
+        testStatement("com.example.input.FlexibleConstructor");
+        testStatement("com.example.input.ImplicitClass");
     }
     
     public void testStatement(String className) throws IOException {
