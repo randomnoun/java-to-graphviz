@@ -1,0 +1,76 @@
+digraph G {
+  node [
+    shape = rect;
+    fontname = "Handlee";
+  ]
+  edge [
+    fontname = "Handlee";
+  ]
+  bgcolor = transparent;
+  fontname = "Handlee";
+  compound = true;
+  c_30 [
+    class = "comment";
+    label = "start of CromulentWord constructor";
+    fillcolor = white;
+    style = filled;
+  ];
+  if_31 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  for_35 [
+    class = "enhancedFor";
+    label = " iterable\nfor";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  m_41 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_30 -> if_31;
+  if_31 -> m_41 [
+    label="Y";
+    color = maroon;
+  ];
+  if_31 -> for_35 [
+    label="N";
+  ];
+  for_35 -> for_35 [
+    label="next";
+    style = dashed;
+  ];
+  for_35 -> m_41 [
+    label="end";
+  ];
+
+  subgraph cluster_m_18 {
+    label="method Vocabulary";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+   
+  }
+  subgraph cluster_m_29 {
+    label="method CromulentWord";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_30; if_31; for_35; m_41;
+  }
+  subgraph cluster_m_43 {
+    label="method CromulentWord";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+   
+  }
+}
+

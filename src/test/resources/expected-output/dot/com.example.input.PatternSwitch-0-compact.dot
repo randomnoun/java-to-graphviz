@@ -1,0 +1,313 @@
+digraph G {
+  node [
+    shape = rect;
+    fontname = "Handlee";
+  ]
+  edge [
+    fontname = "Handlee";
+  ]
+  bgcolor = transparent;
+  fontname = "Handlee";
+  compound = true;
+  c_21 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_23 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_24 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_25 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_26 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_27 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  c_34 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_36 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_37 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_38 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_39 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  c_46 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_47 [
+    class = "switch";
+    label = "Switch";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_48 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_49 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  c_57 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_58 [
+    class = "switch";
+    label = "Switch";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_59 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_62 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  c_72 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  if_73 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_73 [
+    class = "infixExpression infixConditional";
+    label = "&&";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  m_30 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_42 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_53 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_68 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_58 -> m_68;
+  s_73 -> if_73 [
+    label="false";
+  ];
+  c_46 -> s_47;
+  c_57 -> s_58;
+  c_72 -> s_73;
+  c_21 -> case_23;
+  s_58 -> case_59;
+  case_59 -> case_62 [
+    label="N";
+  ];
+  c_34 -> case_36 [
+    label="when";
+  ];
+  s_47 -> case_48 [
+    label="when";
+  ];
+  s_47 -> m_53;
+  case_23 -> m_30 [
+    label="Y";
+    color = red;
+  ];
+  case_36 -> case_37 [
+    label="N";
+  ];
+  case_23 -> case_24 [
+    label="N";
+  ];
+  case_59 -> m_68 [
+    label="Y";
+    color = red;
+  ];
+  case_36 -> m_42 [
+    label="Y";
+    color = red;
+  ];
+  case_24 -> case_25 [
+    label="N";
+  ];
+  case_37 -> case_38 [
+    label="N";
+  ];
+  case_48 -> case_49 [
+    label="N";
+  ];
+  case_62 -> m_68 [
+    label="Y";
+    color = red;
+  ];
+  case_24 -> m_30 [
+    label="Y";
+    color = red;
+  ];
+  case_25 -> case_26 [
+    label="N";
+  ];
+  case_38 -> case_39 [
+    label="N";
+  ];
+  case_48 -> m_53 [
+    label="Y";
+  ];
+  case_25 -> m_30 [
+    label="Y";
+    color = red;
+  ];
+  case_37 -> m_42 [
+    label="Y";
+    color = red;
+  ];
+  case_38 -> m_42 [
+    label="Y";
+    color = red;
+  ];
+  case_26 -> case_27 [
+    label="N";
+  ];
+  case_26 -> m_30 [
+    label="Y";
+    color = red;
+  ];
+  case_39 -> m_42 [
+    label="Y";
+    color = red;
+  ];
+  case_49 -> m_53 [
+    label="Y";
+  ];
+  case_27 -> m_30 [
+    label="Y";
+    color = red;
+  ];
+
+  subgraph cluster_m_20 {
+    label="method testWhatKindOfCheese";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_21; case_23; case_24; case_25; case_26; case_27; m_30;
+  }
+  subgraph cluster_m_33 {
+    label="method testHowRunnyIsIt";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_34; case_36; case_37; case_38; case_39; m_42;
+  }
+  subgraph cluster_m_45 {
+    label="method testTheShelf";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_46; s_47; case_48; case_49; m_53;
+  }
+  subgraph cluster_m_56 {
+    label="method testColonPatterns";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_57; s_58; case_59; case_62; m_68;
+  }
+  subgraph cluster_m_71 {
+    label="method testIsThereAnyLeft";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_72; if_73; s_73;
+  }
+}
+

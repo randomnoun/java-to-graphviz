@@ -1,0 +1,1238 @@
+digraph G {
+  node [
+    shape = rect;
+    fontname = "Handlee";
+  ]
+  edge [
+    fontname = "Handlee";
+  ]
+  bgcolor = transparent;
+  fontname = "Handlee";
+  compound = true;
+  s_20 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_20_7 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_21 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_22 [
+    class = "return";
+    label = "Return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_22_2 [
+    class = "switchExpression";
+    label = "SwitchExpression";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_22_3 [
+    class = "simpleName";
+    label = "o";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_23 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_23 [
+    class = "nullLiteral literal";
+    label = "null";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_23_2 [
+    class = "implicit yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_23_3 [
+    class = "stringLiteral literal";
+    label = "\"this is a cheese shop, and there is no cheese\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_24 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_24_2 [
+    class = "typePattern pattern";
+    label = "Cheddar c";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_24_6 [
+    class = "infixExpression";
+    label = ">";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_24_7 [
+    class = "methodInvocation";
+    label = "ageInMonths()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_24_8 [
+    class = "simpleName";
+    label = "c";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_24_10 [
+    class = "numberLiteral literal";
+    label = "24";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_24_11 [
+    class = "implicit yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_24_12 [
+    class = "stringLiteral literal";
+    label = "\"mature cheddar\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_25 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_25 [
+    class = "typePattern pattern";
+    label = "Cheddar c";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_25_5 [
+    class = "implicit yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_25_6 [
+    class = "stringLiteral literal";
+    label = "\"cheddar\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_26 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_26 [
+    class = "typePattern pattern";
+    label = "Camembert c";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_26_5 [
+    class = "implicit yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_26_6 [
+    class = "stringLiteral literal";
+    label = "\"camembert\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_27 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_27 [
+    class = "typePattern pattern";
+    label = "Stilton s";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_27_5 [
+    class = "implicit yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_27_6 [
+    class = "stringLiteral literal";
+    label = "\"stilton\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_28 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_28 [
+    class = "implicit yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_28_2 [
+    class = "stringLiteral literal";
+    label = "\"not even slightly cheese\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_33 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_33_7 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_34 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_35 [
+    class = "return";
+    label = "Return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_35_2 [
+    class = "switchExpression";
+    label = "SwitchExpression";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_35_3 [
+    class = "simpleName";
+    label = "cheese";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_36 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_36_2 [
+    class = "recordPattern pattern";
+    label = "Cheddar(int age)";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_36_7 [
+    class = "infixExpression";
+    label = "<";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_36_8 [
+    class = "simpleName";
+    label = "age";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_36_9 [
+    class = "numberLiteral literal";
+    label = "1";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_36_10 [
+    class = "implicit yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_36_11 [
+    class = "stringLiteral literal";
+    label = "\"barely cheese\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_37 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_37 [
+    class = "recordPattern pattern";
+    label = "Cheddar(int age)";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_37_6 [
+    class = "implicit yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_37_7 [
+    class = "infixExpression";
+    label = "+";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_37_8 [
+    class = "stringLiteral literal";
+    label = "\"aged \"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_37_9 [
+    class = "simpleName";
+    label = "age";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_37_10 [
+    class = "stringLiteral literal";
+    label = "\" months\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_38 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_38_2 [
+    class = "recordPattern pattern";
+    label = "Camembert(boolean runny)";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_38_7 [
+    class = "simpleName";
+    label = "runny";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_38_8 [
+    class = "implicit yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_38_9 [
+    class = "stringLiteral literal";
+    label = "\"it's a bit runny\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_39 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_39 [
+    class = "recordPattern pattern";
+    label = "Camembert(boolean runny)";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_39_6 [
+    class = "implicit yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_39_7 [
+    class = "stringLiteral literal";
+    label = "\"it's not at all runny\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_40 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_40 [
+    class = "recordPattern pattern";
+    label = "Stilton(String origin)";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_40_7 [
+    class = "implicit yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_40_8 [
+    class = "infixExpression";
+    label = "+";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_40_9 [
+    class = "stringLiteral literal";
+    label = "\"stilton from \"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_40_10 [
+    class = "simpleName";
+    label = "origin";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_45 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_45_6 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_46 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_47 [
+    class = "switch";
+    label = "Switch";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_47_2 [
+    class = "simpleName";
+    label = "shelf";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_48 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_48_2 [
+    class = "recordPattern pattern";
+    label = "Shelf(Cheddar(int age), int quantity)";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_48_12 [
+    class = "infixExpression";
+    label = ">";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_48_13 [
+    class = "simpleName";
+    label = "quantity";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_48_14 [
+    class = "numberLiteral literal";
+    label = "0";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_48_15 [
+    class = "yield expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_48_16 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_48_17 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_48_21 [
+    class = "infixExpression";
+    label = "+";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_48_22 [
+    class = "stringLiteral literal";
+    label = "\"cheddar in stock, aged \"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_48_23 [
+    class = "simpleName";
+    label = "age";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_49 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_49_2 [
+    class = "recordPattern pattern";
+    label = "Shelf(Cheese cheese, int quantity)";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_49_11 [
+    class = "infixExpression";
+    label = ">";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_49_12 [
+    class = "simpleName";
+    label = "quantity";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_49_13 [
+    class = "numberLiteral literal";
+    label = "0";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_49_14 [
+    class = "yield expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_49_15 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_49_16 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_49_20 [
+    class = "stringLiteral literal";
+    label = "\"some other cheese\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_50 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_50 [
+    class = "nullLiteral literal";
+    label = "null";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_50_3 [
+    class = "yield expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_50_4 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_50_5 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_50_9 [
+    class = "stringLiteral literal";
+    label = "\"the shelf is bare\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_52 [
+    class = "expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_52_2 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_52_3 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_52_7 [
+    class = "stringLiteral literal";
+    label = "\"next customer please\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_56 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_56_6 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_57 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_58 [
+    class = "switch";
+    label = "Switch";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_58_2 [
+    class = "simpleName";
+    label = "o";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_59 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_59 [
+    class = "typePattern pattern";
+    label = "Cheddar c";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_60 [
+    class = "expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_60_2 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_60_3 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_60_7 [
+    class = "stringLiteral literal";
+    label = "\"cheddar\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_61 [
+    class = "break";
+    label = "Break";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_62 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_62 [
+    class = "typePattern pattern";
+    label = "Camembert c";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_63 [
+    class = "expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_63_2 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_63_3 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_63_7 [
+    class = "stringLiteral literal";
+    label = "\"camembert\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_64 [
+    class = "break";
+    label = "Break";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_65 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_66 [
+    class = "expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_66_2 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_66_3 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_66_7 [
+    class = "stringLiteral literal";
+    label = "\"no cheese\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_71 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_71_6 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_72 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  if_73 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_73 [
+    class = "infixExpression infixConditional";
+    label = "&&";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_73_2 [
+    class = "patternInstanceofExpression";
+    label = "instanceof Shelf(Cheddar(int age), int quantity)";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_73_3 [
+    class = "simpleName";
+    label = "o";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_73_14 [
+    class = "infixExpression";
+    label = ">";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_73_15 [
+    class = "simpleName";
+    label = "quantity";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_73_16 [
+    class = "numberLiteral literal";
+    label = "0";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_73_17 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_74 [
+    class = "return";
+    label = "Return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_74_2 [
+    class = "booleanLiteral literal";
+    label = "true";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_76 [
+    class = "return";
+    label = "Return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_76_2 [
+    class = "booleanLiteral literal";
+    label = "false";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_30 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_42 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_53 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_68 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_77 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_20 -> s_20_7;
+  s_20_7 -> c_21;
+  c_21 -> s_22_3;
+  s_22_3 -> s_22_2;
+  s_22_2 -> s_23;
+  s_23 -> case_23;
+  case_23 -> s_23_3 [
+    label="Y";
+  ];
+  s_23_3 -> s_23_2;
+  case_23 -> s_24_2 [
+    label="N";
+  ];
+  s_24_2 -> s_24_8 [
+    label="when";
+  ];
+  s_24_8 -> s_24_7;
+  s_24_7 -> s_24_10;
+  s_24_10 -> s_24_6;
+  s_24_6 -> case_24;
+  case_24 -> s_24_12 [
+    label="Y";
+  ];
+  s_24_12 -> s_24_11;
+  case_24 -> s_25 [
+    label="N";
+  ];
+  s_25 -> case_25;
+  case_25 -> s_25_6 [
+    label="Y";
+  ];
+  s_25_6 -> s_25_5;
+  case_25 -> s_26 [
+    label="N";
+  ];
+  s_26 -> case_26;
+  case_26 -> s_26_6 [
+    label="Y";
+  ];
+  s_26_6 -> s_26_5;
+  case_26 -> s_27 [
+    label="N";
+  ];
+  s_27 -> case_27;
+  case_27 -> s_27_6 [
+    label="Y";
+  ];
+  s_27_6 -> s_27_5;
+  case_27 -> case_28 [
+    label="N";
+  ];
+  case_28 -> s_28_2 [
+    label="Y";
+  ];
+  s_28_2 -> s_28;
+  s_23_2 -> s_22 [
+    label="yield";
+    color = red;
+  ];
+  s_24_11 -> s_22 [
+    label="yield";
+    color = red;
+  ];
+  s_25_5 -> s_22 [
+    label="yield";
+    color = red;
+  ];
+  s_26_5 -> s_22 [
+    label="yield";
+    color = red;
+  ];
+  s_27_5 -> s_22 [
+    label="yield";
+    color = red;
+  ];
+  s_28 -> s_22 [
+    label="yield";
+    color = red;
+  ];
+  s_22 -> m_30 [
+    label="return";
+    color = blue;
+  ];
+  s_33 -> s_33_7;
+  s_33_7 -> c_34;
+  c_34 -> s_35_3;
+  s_35_3 -> s_35_2;
+  s_35_2 -> s_36_2;
+  s_36_2 -> s_36_8 [
+    label="when";
+  ];
+  s_36_8 -> s_36_9;
+  s_36_9 -> s_36_7;
+  s_36_7 -> case_36;
+  case_36 -> s_36_11 [
+    label="Y";
+  ];
+  s_36_11 -> s_36_10;
+  case_36 -> s_37 [
+    label="N";
+  ];
+  s_37 -> case_37;
+  case_37 -> s_37_8 [
+    label="Y";
+  ];
+  s_37_8 -> s_37_9;
+  s_37_9 -> s_37_10;
+  s_37_10 -> s_37_7;
+  s_37_7 -> s_37_6;
+  case_37 -> s_38_2 [
+    label="N";
+  ];
+  s_38_2 -> s_38_7 [
+    label="when";
+  ];
+  s_38_7 -> case_38;
+  case_38 -> s_38_9 [
+    label="Y";
+  ];
+  s_38_9 -> s_38_8;
+  case_38 -> s_39 [
+    label="N";
+  ];
+  s_39 -> case_39;
+  case_39 -> s_39_7 [
+    label="Y";
+  ];
+  s_39_7 -> s_39_6;
+  case_39 -> s_40 [
+    label="N";
+  ];
+  s_40 -> case_40;
+  case_40 -> s_40_9 [
+    label="Y";
+  ];
+  s_40_9 -> s_40_10;
+  s_40_10 -> s_40_8;
+  s_40_8 -> s_40_7;
+  s_36_10 -> s_35 [
+    label="yield";
+    color = red;
+  ];
+  s_37_6 -> s_35 [
+    label="yield";
+    color = red;
+  ];
+  s_38_8 -> s_35 [
+    label="yield";
+    color = red;
+  ];
+  s_39_6 -> s_35 [
+    label="yield";
+    color = red;
+  ];
+  s_40_7 -> s_35 [
+    label="yield";
+    color = red;
+  ];
+  s_35 -> m_42 [
+    label="return";
+    color = blue;
+  ];
+  s_45 -> s_45_6;
+  s_45_6 -> c_46;
+  c_46 -> s_47_2;
+  s_47_2 -> s_47;
+  s_47 -> s_48_2;
+  s_48_2 -> s_48_13 [
+    label="when";
+  ];
+  s_48_13 -> s_48_14;
+  s_48_14 -> s_48_12;
+  s_48_12 -> case_48;
+  case_48 -> s_48_15 [
+    label="Y";
+  ];
+  s_48_15 -> s_48_17;
+  s_48_17 -> s_48_22;
+  s_48_22 -> s_48_23;
+  s_48_23 -> s_48_21;
+  s_48_21 -> s_48_16;
+  case_48 -> s_49_2 [
+    label="N";
+  ];
+  s_49_2 -> s_49_12 [
+    label="when";
+  ];
+  s_49_12 -> s_49_13;
+  s_49_13 -> s_49_11;
+  s_49_11 -> case_49;
+  case_49 -> s_49_14 [
+    label="Y";
+  ];
+  s_49_14 -> s_49_16;
+  s_49_16 -> s_49_20;
+  s_49_20 -> s_49_15;
+  case_49 -> s_50 [
+    label="N";
+  ];
+  s_50 -> case_50;
+  case_50 -> s_50_3 [
+    label="Y";
+  ];
+  s_50_3 -> s_50_5;
+  s_50_5 -> s_50_9;
+  s_50_9 -> s_50_4;
+  s_48_16 -> s_52;
+  s_49_15 -> s_52;
+  s_50_4 -> s_52;
+  s_47 -> s_52;
+  s_52 -> s_52_3;
+  s_52_3 -> s_52_7;
+  s_52_7 -> s_52_2;
+  s_52_2 -> m_53;
+  s_56 -> s_56_6;
+  s_56_6 -> c_57;
+  c_57 -> s_58_2;
+  s_58_2 -> s_58;
+  s_58 -> s_59;
+  s_59 -> case_59;
+  case_59 -> s_60 [
+    label="Y";
+  ];
+  s_60 -> s_60_3;
+  s_60_3 -> s_60_7;
+  s_60_7 -> s_60_2;
+  s_60_2 -> s_61;
+  case_59 -> s_62 [
+    label="N";
+  ];
+  s_62 -> case_62;
+  case_62 -> s_63 [
+    label="Y";
+  ];
+  s_63 -> s_63_3;
+  s_63_3 -> s_63_7;
+  s_63_7 -> s_63_2;
+  s_63_2 -> s_64;
+  case_62 -> case_65 [
+    label="N";
+  ];
+  case_65 -> s_66 [
+    label="Y";
+  ];
+  s_66 -> s_66_3;
+  s_66_3 -> s_66_7;
+  s_66_7 -> s_66_2;
+  s_61 -> m_68 [
+    label="break";
+    color = red;
+  ];
+  s_64 -> m_68 [
+    label="break";
+    color = red;
+  ];
+  s_66_2 -> m_68;
+  s_58 -> m_68;
+  s_71 -> s_71_6;
+  s_71_6 -> c_72;
+  c_72 -> s_73_3;
+  s_73_3 -> s_73_2;
+  s_73_2 -> s_73;
+  s_73 -> s_73_15 [
+    label="true";
+  ];
+  s_73_15 -> s_73_16;
+  s_73_16 -> s_73_14;
+  s_73 -> if_73 [
+    label="false";
+  ];
+  s_73_14 -> if_73;
+  if_73 -> s_73_17 [
+    label="Y";
+  ];
+  s_73_17 -> s_74_2;
+  s_74_2 -> s_74;
+  if_73 -> s_76_2 [
+    label="N";
+  ];
+  s_76_2 -> s_76;
+  s_74 -> m_77 [
+    label="return";
+    color = blue;
+  ];
+  s_76 -> m_77 [
+    label="return";
+    color = blue;
+  ];
+
+  subgraph cluster_m_20 {
+    label="method testWhatKindOfCheese";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_20; s_20_7; c_21; s_22; s_22_2; s_22_3; case_23; s_23; s_23_2; s_23_3; case_24; s_24_2; s_24_6; s_24_7; s_24_8; s_24_10; s_24_11; s_24_12; case_25; s_25; s_25_5; s_25_6; case_26; s_26; s_26_5; s_26_6; case_27; s_27; s_27_5; s_27_6; case_28; s_28; s_28_2; m_30;
+  }
+  subgraph cluster_m_33 {
+    label="method testHowRunnyIsIt";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_33; s_33_7; c_34; s_35; s_35_2; s_35_3; case_36; s_36_2; s_36_7; s_36_8; s_36_9; s_36_10; s_36_11; case_37; s_37; s_37_6; s_37_7; s_37_8; s_37_9; s_37_10; case_38; s_38_2; s_38_7; s_38_8; s_38_9; case_39; s_39; s_39_6; s_39_7; case_40; s_40; s_40_7; s_40_8; s_40_9; s_40_10; m_42;
+  }
+  subgraph cluster_m_45 {
+    label="method testTheShelf";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_45; s_45_6; c_46; s_47; s_47_2; case_48; s_48_2; s_48_12; s_48_13; s_48_14; s_48_15; s_48_16; s_48_17; s_48_21; s_48_22; s_48_23; case_49; s_49_2; s_49_11; s_49_12; s_49_13; s_49_14; s_49_15; s_49_16; s_49_20; case_50; s_50; s_50_3; s_50_4; s_50_5; s_50_9; s_52; s_52_2; s_52_3; s_52_7; m_53;
+  }
+  subgraph cluster_m_56 {
+    label="method testColonPatterns";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_56; s_56_6; c_57; s_58; s_58_2; case_59; s_59; s_60; s_60_2; s_60_3; s_60_7; s_61; case_62; s_62; s_63; s_63_2; s_63_3; s_63_7; s_64; case_65; s_66; s_66_2; s_66_3; s_66_7; m_68;
+  }
+  subgraph cluster_m_71 {
+    label="method testIsThereAnyLeft";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_71; s_71_6; c_72; if_73; s_73; s_73_2; s_73_3; s_73_14; s_73_15; s_73_16; s_73_17; s_74; s_74_2; s_76; s_76_2; m_77;
+  }
+}
+
