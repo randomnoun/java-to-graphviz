@@ -55,14 +55,23 @@ public class JavaToGraphvizTest {
         testStatement("com.example.input.IfStatementExternalCss");
         testStatement("com.example.input.SwitchStatement");
         testStatement("com.example.input.Switcheroo");
+        testStatement("com.example.input.SwitchArrow");
         testStatement("com.example.input.WhileStatement");
+        testStatement("com.example.input.ForeverStatement");
+        testStatement("com.example.input.LabeledStatements");
+        testStatement("com.example.input.AssertStatement");
+        testStatement("com.example.input.ThrowStatement");
         testStatement("com.example.input.SynchronizeStatement");
         testStatement("com.example.input.TryCatchStatement");
         testStatement("com.example.input.TryCatchFinallyStatement");
         testStatement("com.example.input.TryWithResourcesStatement");
         
+        testStatement("com.example.input.LocalTypes");
+        testStatement("com.example.input.InitializerBlocks");
+        testStatement("com.example.input.EnumRecordInterface");
+
         testStatement("com.example.input.CommentAttribution");
-        
+
         testStatement("com.example.input.Expressions");
         testStatement("com.example.input.Expressions1");
         testStatement("com.example.input.Expressions2");
@@ -71,6 +80,7 @@ public class JavaToGraphvizTest {
         testStatement("com.example.input.Expressions4");
         testStatement("com.example.input.Expressions5");
         testStatement("com.example.input.Expressions6");
+        testStatement("com.example.input.Java17Expressions");
     }
     
     public void testStatement(String className) throws IOException {
