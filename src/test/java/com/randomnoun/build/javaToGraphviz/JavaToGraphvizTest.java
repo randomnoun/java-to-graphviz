@@ -130,8 +130,9 @@ public class JavaToGraphvizTest {
                 if (WRITE_EXPECTED_OUTPUT_PNG) {
                     // call graphviz as well
                     String output;
+                    ProcessUtil pu = new ProcessUtil();
                     try {
-                        output = ProcessUtil.exec(new String[] {
+                        output = pu.exec(new String[] {
                             dotExe,
                             tf.getPath(),
                             "-Tpng",

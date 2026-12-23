@@ -137,137 +137,175 @@ digraph G {
     style = filled;
   ];
   s_44 -> s_45 [
-    color = green;
+    penwidth = 1;
+    color = "#971515";
   ];
   s_45 -> s_45_2 [
-    color = green;
+    penwidth = 1;
+    color = "#971515";
   ];
   s_45_2 -> s_45_3 [
-    color = green;
+    penwidth = 1;
+    color = "#971515";
   ];
   s_44 -> for_46 [
-    color = green;
+    penwidth = 1;
+    color = "#971515";
   ];
   for_46 -> s_46 [
-    color = green;
+    penwidth = 1;
+    color = "#971515";
   ];
   s_46 -> s_46_2 [
-    color = green;
+    penwidth = 1;
+    color = "#971515";
   ];
   s_46 -> s_46_3 [
-    color = green;
+    penwidth = 1;
+    color = "#971515";
   ];
   for_46 -> s_46_4 [
-    color = green;
+    penwidth = 1;
+    color = "#971515";
   ];
   s_46_4 -> s_46_5 [
-    color = green;
+    penwidth = 1;
+    color = "#971515";
   ];
   s_46_4 -> s_46_6 [
-    color = green;
+    penwidth = 1;
+    color = "#971515";
   ];
   for_46 -> s_46_7 [
-    color = green;
+    penwidth = 1;
+    color = "#971515";
   ];
   s_46_7 -> s_46_8 [
-    color = green;
+    penwidth = 1;
+    color = "#971515";
   ];
   for_46 -> s_46_9 [
-    color = green;
+    penwidth = 1;
+    color = "#971515";
   ];
   s_46_9 -> s_47 [
-    color = green;
+    penwidth = 1;
+    color = "#971515";
   ];
   s_47 -> s_47_2 [
-    color = green;
+    penwidth = 1;
+    color = "#971515";
   ];
   s_47_2 -> s_47_3 [
-    color = green;
+    penwidth = 1;
+    color = "#971515";
   ];
   s_47_2 -> s_47_4 [
-    color = green;
+    penwidth = 1;
+    color = "#971515";
   ];
   s_44 -> s_49 [
-    color = green;
+    penwidth = 1;
+    color = "#971515";
   ];
   s_49 -> s_49_2 [
-    color = green;
+    penwidth = 1;
+    color = "#971515";
   ];
   s_49_2 -> s_49_3 [
-    color = green;
+    penwidth = 1;
+    color = "#971515";
   ];
   s_44 -> s_45 [
-    color = blue;
+    penwidth = 3;
+    color = black;
     constraint = false;
   ];
   s_45 -> s_45_2 [
-    color = blue;
+    penwidth = 3;
+    color = black;
     constraint = false;
   ];
   s_45_2 -> for_46 [
-    color = blue;
+    penwidth = 3;
+    color = black;
     constraint = false;
   ];
   s_46_3 -> s_46_2 [
-    color = blue;
+    penwidth = 3;
+    color = black;
   ];
   s_46_2 -> s_46 [
-    color = blue;
+    penwidth = 3;
+    color = black;
     constraint = false;
   ];
   s_46 -> s_46_4 [
-    color = blue;
+    penwidth = 3;
+    color = black;
     constraint = false;
   ];
   s_46_5 -> s_46_6 [
-    color = blue;
+    penwidth = 3;
+    color = black;
     constraint = false;
   ];
   s_46_6 -> s_46_4 [
-    color = blue;
+    penwidth = 3;
+    color = black;
     constraint = false;
   ];
   s_46_4 -> for_46 [
-    color = blue;
+    penwidth = 3;
+    color = black;
     constraint = false;
   ];
   for_46 -> s_46_9 [
     label="Y";
-    color = blue;
+    penwidth = 3;
+    color = black;
     constraint = false;
   ];
   s_46_9 -> s_47 [
-    color = blue;
+    penwidth = 3;
+    color = black;
     constraint = false;
   ];
   s_47 -> s_47_2 [
-    color = blue;
+    penwidth = 3;
+    color = black;
     constraint = false;
   ];
   s_47_4 -> s_47_2 [
-    color = blue;
+    penwidth = 3;
+    color = black;
     constraint = false;
   ];
   s_47_2 -> s_46_7 [
-    color = blue;
+    penwidth = 3;
+    color = black;
     constraint = false;
   ];
   s_46_8 -> s_46_7 [
-    color = blue;
+    penwidth = 3;
+    color = black;
     constraint = false;
   ];
   s_46_7 -> s_46_4 [
     label="for";
-    color = blue;
+    penwidth = 3;
+    color = black;
     style = dashed;
   ];
   for_46 -> s_49 [
     label="N";
-    color = blue;
+    penwidth = 3;
+    color = black;
     constraint = false;
   ];
   s_49 -> s_49_2 [
-    color = blue;
+    penwidth = 3;
+    color = black;
     constraint = false;
   ];
 

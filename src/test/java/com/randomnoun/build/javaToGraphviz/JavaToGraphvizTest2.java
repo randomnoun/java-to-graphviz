@@ -8,6 +8,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.StringWriter;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 
@@ -23,8 +24,8 @@ import com.randomnoun.common.log4j.Log4jCliConfiguration;
 
 public class JavaToGraphvizTest2 {
 
-    private static boolean WRITE_EXPECTED_OUTPUT = false;
-    private static boolean WRITE_EXPECTED_OUTPUT_PNG = false;
+    private static boolean WRITE_EXPECTED_OUTPUT = true;
+    private static boolean WRITE_EXPECTED_OUTPUT_PNG = true;
     
     @BeforeClass 
     public static void beforeAllTestMethods() {
@@ -64,7 +65,11 @@ public class JavaToGraphvizTest2 {
             
             if (i == 1) {
                 options.put("edgerNamesCsv", "ast");
-                javaToGraphviz.setBaseCssUrl("JavaToGraphviz-ast.css"); 
+                javaToGraphviz.setBaseCssUrl("JavaToGraphviz-ast.css");
+                List<String> rules = List.of(
+                	"edge.ast { color: #971515; }"
+                );
+                javaToGraphviz.setUserCssRules(rules);
                 suffix = "-ast";
             }
             if (i == 2) {
@@ -72,6 +77,11 @@ public class JavaToGraphvizTest2 {
                 options.put("edgerNamesCsv", "ast,control-flow");
                 options.put("enableHoist", "false");
                 javaToGraphviz.setBaseCssUrl("JavaToGraphviz-noroute.css"); 
+                List<String> rules = List.of(
+                	"edge { color: black; penwidth: 3; }",
+                	"edge.ast { color: #971515; penwidth: 1; }"
+                );
+                javaToGraphviz.setUserCssRules(rules);
                 suffix = "-both";
             }
             if (i == 3) {
@@ -111,8 +121,9 @@ public class JavaToGraphvizTest2 {
                 if (WRITE_EXPECTED_OUTPUT_PNG) {
                     // call graphviz as well
                     String output;
+                    ProcessUtil pu = new ProcessUtil();
                     try {
-                        output = ProcessUtil.exec(new String[] {
+                        output = pu.exec(new String[] {
                             dotExe,
                             tf.getPath(),
                             "-Tpng",

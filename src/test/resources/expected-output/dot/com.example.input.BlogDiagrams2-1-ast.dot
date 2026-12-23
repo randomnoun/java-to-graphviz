@@ -136,64 +136,64 @@ digraph G_2 {
     style = filled;
   ];
   s_61 -> s_62 [
-    color = green;
+    color = "#971515";
   ];
   s_62 -> s_62_2 [
-    color = green;
+    color = "#971515";
   ];
   s_62_2 -> s_62_3 [
-    color = green;
+    color = "#971515";
   ];
   s_61 -> s_63 [
-    color = green;
+    color = "#971515";
   ];
   s_63 -> s_63_2 [
-    color = green;
+    color = "#971515";
   ];
   s_63_2 -> s_63_3 [
-    color = green;
+    color = "#971515";
   ];
   s_63_2 -> s_63_4 [
-    color = green;
+    color = "#971515";
   ];
   s_63 -> s_63_5 [
-    color = green;
+    color = "#971515";
   ];
   s_63_5 -> s_63_6 [
-    color = green;
+    color = "#971515";
   ];
   s_63_5 -> s_63_7 [
-    color = green;
+    color = "#971515";
   ];
   s_63 -> s_63_8 [
-    color = green;
+    color = "#971515";
   ];
   s_63_8 -> s_63_9 [
-    color = green;
+    color = "#971515";
   ];
   s_63 -> s_63_10 [
-    color = green;
+    color = "#971515";
   ];
   s_63_10 -> s_64 [
-    color = green;
+    color = "#971515";
   ];
   s_64 -> s_64_2 [
-    color = green;
+    color = "#971515";
   ];
   s_64_2 -> s_64_3 [
-    color = green;
+    color = "#971515";
   ];
   s_64_2 -> s_64_4 [
-    color = green;
+    color = "#971515";
   ];
   s_61 -> s_66 [
-    color = green;
+    color = "#971515";
   ];
   s_66 -> s_66_2 [
-    color = green;
+    color = "#971515";
   ];
   s_66_2 -> s_66_3 [
-    color = green;
+    color = "#971515";
   ];
 
 }

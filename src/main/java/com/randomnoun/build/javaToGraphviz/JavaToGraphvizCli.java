@@ -71,7 +71,7 @@ public class JavaToGraphvizCli {
         String format = "dot";
         String outputTemplate = null;
         
-        String sourceVersion = "11";
+        String sourceVersion = "17";
         String baseCssUrl = "JavaToGraphviz.css";
         List<String> userCssUrls = new ArrayList<>();
         List<String> userCssRules = new ArrayList<>();
