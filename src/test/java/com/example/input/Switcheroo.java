@@ -76,7 +76,7 @@ public class Switcheroo {
     /*
     public void testPatternMatching() {
     	// java 17, according to https://medium.com/@javatechie/the-evolution-of-switch-statement-from-java-7-to-java-17-4b5eee8d29b7
-    	// but it's a preview feawture, so needs to be enabled
+    	// but it's a preview feature, so needs to be enabled
     	// see https://wiki.eclipse.org/Java17/Examples#:~:text=Pattern%20Matching%20for%20switch%20is,enabled%20for%20the%20project%2Fworkspace.
     	// and https://www.baeldung.com/java-preview-features
     	Object obj = "Is it a string?";

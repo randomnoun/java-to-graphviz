@@ -1,0 +1,604 @@
+digraph G {
+  node [
+    shape = rect;
+    fontname = "Handlee";
+  ]
+  edge [
+    fontname = "Handlee";
+  ]
+  bgcolor = transparent;
+  fontname = "Handlee";
+  compound = true;
+  s_16 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_16_3 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_17 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_18 [
+    class = "switch";
+    label = "Switch";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_18_2 [
+    class = "thisExpression";
+    label = "this";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_19 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_19 [
+    class = "simpleName";
+    label = "A_LONELY_SPECK_IN_THE_GREAT_ENVELOPING_COSMIC_DARK";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_20 [
+    class = "return";
+    label = "Return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_20_2 [
+    class = "booleanLiteral literal";
+    label = "true";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_21 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_22 [
+    class = "return";
+    label = "Return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_22_2 [
+    class = "booleanLiteral literal";
+    label = "false";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_26 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_26_7 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_27 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  for_28 [
+    class = "enhancedFor";
+    label = " iterable\nfor";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_28 [
+    class = "initialiser singleVariableDeclaration";
+    label = "CarlSaganMeasurement m";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_28_4 [
+    class = "expression methodInvocation";
+    label = "values()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_28_6 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  if_29 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_29 [
+    class = "methodInvocation";
+    label = "equalsIgnoreCase()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_29_2 [
+    class = "methodInvocation";
+    label = "name()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_29_3 [
+    class = "simpleName";
+    label = "m";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_29_6 [
+    class = "simpleName";
+    label = "name";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_29_7 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_30 [
+    class = "return";
+    label = "Return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_30_2 [
+    class = "simpleName";
+    label = "m";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_33 [
+    class = "return";
+    label = "Return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_33_2 [
+    class = "nullLiteral literal";
+    label = "null";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_38 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_38_3 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_39 [
+    class = "comment";
+    label = "start of compact constructor";
+    fillcolor = white;
+    style = filled;
+  ];
+  if_40 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_40 [
+    class = "infixExpression";
+    label = ">";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_40_2 [
+    class = "simpleName";
+    label = "likeAWheelWithinAWheel";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_40_3 [
+    class = "simpleName";
+    label = "roundLikeACircleInASpiral";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_40_4 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_41 [
+    class = "throw";
+    label = "Throw";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_41_2 [
+    class = "classInstanceCreation";
+    label = "new IllegalArgumentException()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_41_4 [
+    class = "stringLiteral literal";
+    label = "\"a wheel can't be bigger than the wheel it's within\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_45 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_45_3 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_46 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_47 [
+    class = "return";
+    label = "Return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_47_2 [
+    class = "infixExpression";
+    label = "-";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_47_3 [
+    class = "simpleName";
+    label = "roundLikeACircleInASpiral";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_47_4 [
+    class = "simpleName";
+    label = "likeAWheelWithinAWheel";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_57 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_57_4 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_58 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_59 [
+    class = "return";
+    label = "Return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_59_2 [
+    class = "infixExpression";
+    label = "+";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_59_3 [
+    class = "simpleName";
+    label = "thePast";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_59_4 [
+    class = "stringLiteral literal";
+    label = "\" and \"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_59_5 [
+    class = "simpleName";
+    label = "theFuture";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_59_6 [
+    class = "stringLiteral literal";
+    label = "\": \"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_59_7 [
+    class = "methodInvocation";
+    label = "lookBothWays()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_66 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_66_3 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_67 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_68 [
+    class = "expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_68_2 [
+    class = "methodInvocation";
+    label = "run()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_69 [
+    class = "expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_69_2 [
+    class = "methodInvocation";
+    label = "run()";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_24 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_34 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_43 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_48 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_60 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_70 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_16 -> s_16_3;
+  s_16_3 -> c_17;
+  c_17 -> s_18_2;
+  s_18_2 -> s_18;
+  s_18 -> s_19;
+  s_19 -> case_19;
+  case_19 -> s_20_2 [
+    label="Y";
+  ];
+  s_20_2 -> s_20;
+  case_19 -> case_21 [
+    label="N";
+  ];
+  case_21 -> s_22_2 [
+    label="Y";
+  ];
+  s_22_2 -> s_22;
+  s_20 -> m_24 [
+    label="return";
+    color = blue;
+  ];
+  s_22 -> m_24 [
+    label="return";
+    color = blue;
+  ];
+  s_18 -> m_24;
+  s_26 -> s_26_7;
+  s_26_7 -> c_27;
+  c_27 -> s_28;
+  s_28 -> s_28_4;
+  s_28_4 -> for_28;
+  for_28 -> s_28_6 [
+    label="next";
+  ];
+  s_28_6 -> s_29_3;
+  s_29_3 -> s_29_2;
+  s_29_2 -> s_29_6;
+  s_29_6 -> s_29;
+  s_29 -> if_29;
+  if_29 -> s_29_7 [
+    label="Y";
+  ];
+  s_29_7 -> s_30_2;
+  s_30_2 -> s_30;
+  if_29 -> s_28_4 [
+    label="for";
+    style = dashed;
+  ];
+  for_28 -> s_33_2 [
+    label="end";
+  ];
+  s_33_2 -> s_33;
+  s_30 -> m_34 [
+    label="return";
+    color = blue;
+  ];
+  s_33 -> m_34 [
+    label="return";
+    color = blue;
+  ];
+  s_38 -> s_38_3;
+  s_38_3 -> c_39;
+  c_39 -> s_40_2;
+  s_40_2 -> s_40_3;
+  s_40_3 -> s_40;
+  s_40 -> if_40;
+  if_40 -> s_40_4 [
+    label="Y";
+  ];
+  s_40_4 -> s_41_4;
+  s_41_4 -> s_41_2;
+  s_41_2 -> s_41;
+  s_41 -> m_43 [
+    color = maroon;
+    xlabel = "throw";
+  ];
+  if_40 -> m_43 [
+    label="N";
+  ];
+  s_45 -> s_45_3;
+  s_45_3 -> c_46;
+  c_46 -> s_47_3;
+  s_47_3 -> s_47_4;
+  s_47_4 -> s_47_2;
+  s_47_2 -> s_47;
+  s_47 -> m_48 [
+    label="return";
+    color = blue;
+  ];
+  s_57 -> s_57_4;
+  s_57_4 -> c_58;
+  c_58 -> s_59_3;
+  s_59_3 -> s_59_4;
+  s_59_4 -> s_59_5;
+  s_59_5 -> s_59_6;
+  s_59_6 -> s_59_7;
+  s_59_7 -> s_59_2;
+  s_59_2 -> s_59;
+  s_59 -> m_60 [
+    label="return";
+    color = blue;
+  ];
+  s_66 -> s_66_3;
+  s_66_3 -> c_67;
+  c_67 -> s_68;
+  s_68 -> s_68_2;
+  s_68_2 -> s_69;
+  s_69 -> s_69_2;
+  s_69_2 -> m_70;
+
+  subgraph cluster_m_16 {
+    label="method isLonely";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_16; s_16_3; c_17; s_18; s_18_2; case_19; s_19; s_20; s_20_2; case_21; s_22; s_22_2; m_24;
+  }
+  subgraph cluster_m_26 {
+    label="method fromName";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_26; s_26_7; c_27; for_28; s_28; s_28_4; s_28_6; if_29; s_29; s_29_2; s_29_3; s_29_6; s_29_7; s_30; s_30_2; s_33; s_33_2; m_34;
+  }
+  subgraph cluster_m_38 {
+    label="method WindmillsOfYourMind";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_38; s_38_3; c_39; if_40; s_40; s_40_2; s_40_3; s_40_4; s_41; s_41_2; s_41_4; m_43;
+  }
+  subgraph cluster_m_45 {
+    label="method spin";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_45; s_45_3; c_46; s_47; s_47_2; s_47_3; s_47_4; m_48;
+  }
+  subgraph cluster_m_55 {
+    label="method lookBothWays";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+   
+  }
+  subgraph cluster_m_57 {
+    label="method describe";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_57; s_57_4; c_58; s_59; s_59_2; s_59_3; s_59_4; s_59_5; s_59_6; s_59_7; m_60;
+  }
+  subgraph cluster_m_64 {
+    label="method run";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+   
+  }
+  subgraph cluster_m_66 {
+    label="method runTwice";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_66; s_66_3; c_67; s_68; s_68_2; s_69; s_69_2; m_70;
+  }
+}
+

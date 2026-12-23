@@ -106,6 +106,12 @@ digraph G {
     fillcolor = white;
     style = filled;
   ];
+  s_14_2 [
+    class = "classInstanceCreation";
+    label = "new Exception()";
+    fillcolor = white;
+    style = filled;
+  ];
   s_15 [
     class = "block";
     label = "Block";
@@ -251,7 +257,8 @@ digraph G {
   if_13 -> s_15 [
     label="N";
   ];
-  s_13_2 -> s_14;
+  s_13_2 -> s_14_2;
+  s_14_2 -> s_14;
   s_15 -> s_16;
   s_16 -> s_16_3;
   s_16_3 -> s_16_7;
@@ -288,7 +295,7 @@ digraph G {
       labeljust = "l";
       ranksep = 0.5;
       pencolor = black;
-      s_12_2; if_13; s_13; s_13_2; s_14; s_15; s_16; s_16_2; s_16_3; s_16_7;
+      s_12_2; if_13; s_13; s_13_2; s_14; s_14_2; s_15; s_16; s_16_2; s_16_3; s_16_7;
     }
     subgraph cluster_t_catch_18 {
       label="catch Exception e";

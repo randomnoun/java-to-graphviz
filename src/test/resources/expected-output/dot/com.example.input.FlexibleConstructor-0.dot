@@ -1,0 +1,435 @@
+digraph G {
+  node [
+    shape = rect;
+    fontname = "Handlee";
+  ]
+  edge [
+    fontname = "Handlee";
+  ]
+  bgcolor = transparent;
+  fontname = "Handlee";
+  compound = true;
+  s_18 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_18_7 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_19 [
+    class = "comment";
+    label = "start of Vocabulary constructor";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_20 [
+    class = "expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_20_2 [
+    class = "assignment";
+    label = "=";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_20_3 [
+    class = "fieldAccess";
+    label = "field definitions";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_20_4 [
+    class = "thisExpression";
+    label = "this";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_20_6 [
+    class = "simpleName";
+    label = "definitions";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_29 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_29_9 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_30 [
+    class = "comment";
+    label = "start of CromulentWord constructor";
+    fillcolor = white;
+    style = filled;
+  ];
+  if_31 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_31 [
+    class = "infixExpression";
+    label = "==";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_31_2 [
+    class = "qualifiedName";
+    label = "meanings.length";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_31_5 [
+    class = "numberLiteral literal";
+    label = "0";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_31_6 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_32 [
+    class = "throw";
+    label = "Throw";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_32_2 [
+    class = "classInstanceCreation";
+    label = "new IllegalArgumentException()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_32_4 [
+    class = "stringLiteral literal";
+    label = "\"I never heard that word before I moved here\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_34 [
+    class = "variableDeclaration";
+    label = "VariableDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_34_4 [
+    class = "variableDeclarationFragment";
+    label = "List<String> definitions";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_34_6 [
+    class = "classInstanceCreation";
+    label = "new ArrayList<>()";
+    fillcolor = white;
+    style = filled;
+  ];
+  for_35 [
+    class = "enhancedFor";
+    label = " iterable\nfor";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_35 [
+    class = "initialiser singleVariableDeclaration";
+    label = "String meaning";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_35_4 [
+    class = "expression simpleName";
+    label = "meanings";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_35_5 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_36 [
+    class = "expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_36_2 [
+    class = "methodInvocation";
+    label = "add()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_36_3 [
+    class = "simpleName";
+    label = "definitions";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_36_5 [
+    class = "simpleName";
+    label = "meaning";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_38 [
+    class = "superConstructorInvocation";
+    label = "super()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_38_2 [
+    class = "simpleName";
+    label = "definitions";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_39 [
+    class = "expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_39_2 [
+    class = "assignment";
+    label = "=";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_39_3 [
+    class = "fieldAccess";
+    label = "field word";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_39_4 [
+    class = "thisExpression";
+    label = "this";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_39_6 [
+    class = "simpleName";
+    label = "word";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_40 [
+    class = "expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_40_2 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_40_3 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_40_7 [
+    class = "infixExpression";
+    label = "+";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_40_8 [
+    class = "stringLiteral literal";
+    label = "\"it's a perfectly cromulent word: \"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_40_9 [
+    class = "simpleName";
+    label = "word";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_43 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_43_6 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_44 [
+    class = "comment";
+    label = "start of single-meaning constructor";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_45 [
+    class = "variableDeclaration";
+    label = "VariableDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_45_3 [
+    class = "variableDeclarationFragment";
+    label = "String meaning";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_45_5 [
+    class = "stringLiteral literal";
+    label = "\"a noble spirit embiggens the smallest man\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_46 [
+    class = "constructorInvocation";
+    label = "this()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_46_2 [
+    class = "simpleName";
+    label = "word";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_46_3 [
+    class = "simpleName";
+    label = "meaning";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_21 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_41 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_47 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_18 -> s_18_7;
+  s_18_7 -> c_19;
+  c_19 -> s_20;
+  s_20 -> s_20_6;
+  s_20_6 -> s_20_4;
+  s_20_4 -> s_20_3;
+  s_20_3 -> s_20_2;
+  s_20_2 -> m_21;
+  s_29 -> s_29_9;
+  s_29_9 -> c_30;
+  c_30 -> s_31_2;
+  s_31_2 -> s_31_5;
+  s_31_5 -> s_31;
+  s_31 -> if_31;
+  if_31 -> s_31_6 [
+    label="Y";
+  ];
+  s_31_6 -> s_32_4;
+  s_32_4 -> s_32_2;
+  s_32_2 -> s_32;
+  if_31 -> s_34 [
+    label="N";
+  ];
+  s_34 -> s_34_6;
+  s_34_6 -> s_34_4;
+  s_34_4 -> s_35;
+  s_35 -> s_35_4;
+  s_35_4 -> for_35;
+  for_35 -> s_35_5 [
+    label="next";
+  ];
+  s_35_5 -> s_36;
+  s_36 -> s_36_3;
+  s_36_3 -> s_36_5;
+  s_36_5 -> s_36_2;
+  s_36_2 -> s_35_4 [
+    label="for";
+    style = dashed;
+  ];
+  for_35 -> s_38_2 [
+    label="end";
+  ];
+  s_38_2 -> s_38;
+  s_38 -> s_39;
+  s_39 -> s_39_6;
+  s_39_6 -> s_39_4;
+  s_39_4 -> s_39_3;
+  s_39_3 -> s_39_2;
+  s_39_2 -> s_40;
+  s_40 -> s_40_3;
+  s_40_3 -> s_40_8;
+  s_40_8 -> s_40_9;
+  s_40_9 -> s_40_7;
+  s_40_7 -> s_40_2;
+  s_32 -> m_41 [
+    color = maroon;
+    xlabel = "throw";
+  ];
+  s_40_2 -> m_41;
+  s_43 -> s_43_6;
+  s_43_6 -> c_44;
+  c_44 -> s_45;
+  s_45 -> s_45_5;
+  s_45_5 -> s_45_3;
+  s_45_3 -> s_46_2;
+  s_46_2 -> s_46_3;
+  s_46_3 -> s_46;
+  s_46 -> m_47;
+
+  subgraph cluster_m_18 {
+    label="method Vocabulary";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_18; s_18_7; c_19; s_20; s_20_2; s_20_3; s_20_4; s_20_6; m_21;
+  }
+  subgraph cluster_m_29 {
+    label="method CromulentWord";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_29; s_29_9; c_30; if_31; s_31; s_31_2; s_31_5; s_31_6; s_32; s_32_2; s_32_4; s_34; s_34_4; s_34_6; for_35; s_35; s_35_4; s_35_5; s_36; s_36_2; s_36_3; s_36_5; s_38; s_38_2; s_39; s_39_2; s_39_3; s_39_4; s_39_6; s_40; s_40_2; s_40_3; s_40_7; s_40_8; s_40_9; m_41;
+  }
+  subgraph cluster_m_43 {
+    label="method CromulentWord";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_43; s_43_6; c_44; s_45; s_45_3; s_45_5; s_46; s_46_2; s_46_3; m_47;
+  }
+}
+

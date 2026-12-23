@@ -1,0 +1,107 @@
+digraph G {
+  node [
+    shape = rect;
+    fontname = "Handlee";
+  ]
+  edge [
+    fontname = "Handlee";
+  ]
+  bgcolor = transparent;
+  fontname = "Handlee";
+  compound = true;
+  c_15 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  if_16 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  if_18 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  c_25 [
+    class = "comment";
+    label = "start of main";
+    fillcolor = white;
+    style = filled;
+  ];
+  for_27 [
+    class = "enhancedFor";
+    label = " iterable\nfor";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  if_29 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  m_22 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_34 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  for_27 -> m_34 [
+    label="end";
+  ];
+  c_15 -> if_16;
+  if_16 -> m_22 [
+    label="Y";
+    color = blue;
+  ];
+  if_16 -> if_18 [
+    label="N";
+  ];
+  if_29 -> for_27 [
+    label="for";
+    style = dashed;
+  ];
+  c_25 -> for_27;
+  if_18 -> m_22 [
+    label="N";
+    color = blue;
+  ];
+  for_27 -> if_29 [
+    label="next";
+  ];
+  if_29 -> m_34 [
+    label="Y";
+    color = red;
+  ];
+
+  subgraph cluster_m_14 {
+    label="method regard";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_15; if_16; if_18; m_22;
+  }
+  subgraph cluster_m_24 {
+    label="method main";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_25; for_27; if_29; m_34;
+  }
+}
+

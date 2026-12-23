@@ -1,0 +1,135 @@
+digraph G {
+  node [
+    shape = rect;
+    fontname = "Handlee";
+  ]
+  edge [
+    fontname = "Handlee";
+  ]
+  bgcolor = transparent;
+  fontname = "Handlee";
+  compound = true;
+  c_16 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  if_17 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  c_35 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_38 [
+    class = "catchClause catch";
+    label = "CatchClause";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_38_5 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_39 [
+    class = "throw";
+    label = "Throw";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_39_2 [
+    class = "classInstanceCreation";
+    label = "new IllegalStateException()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_39_4 [
+    class = "stringLiteral literal";
+    label = "\"wrapped\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_39_5 [
+    class = "simpleName";
+    label = "re";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_41 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_38 -> s_38_5;
+  s_38_5 -> s_39_4;
+  s_39_4 -> s_39_5;
+  s_39_5 -> s_39_2;
+  s_39_2 -> s_39;
+  s_39 -> m_41 [
+    color = maroon;
+    xlabel = "throw";
+  ];
+  c_16 -> if_17;
+  c_35 -> m_41;
+
+  subgraph cluster_m_11 {
+    label="method createException";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+   
+  }
+  subgraph cluster_m_15 {
+    label="method testThrowNew";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_16; if_17;
+  }
+  subgraph cluster_m_23 {
+    label="method testThrowVariable";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+   
+  }
+  subgraph cluster_m_29 {
+    label="method testThrowMethodResult";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+   
+  }
+  subgraph cluster_m_34 {
+    label="method testThrowInCatch";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_35; m_41;
+    subgraph cluster_t_body_36 {
+      label="body";
+      labeljust = "l";
+      ranksep = 0.5;
+      pencolor = black;
+     
+    }
+    subgraph cluster_t_catch_38 {
+      label="catch RuntimeException re";
+      labeljust = "l";
+      ranksep = 0.5;
+      pencolor = black;
+      s_38; s_38_5; s_39; s_39_2; s_39_4; s_39_5;
+    }
+  }
+}
+

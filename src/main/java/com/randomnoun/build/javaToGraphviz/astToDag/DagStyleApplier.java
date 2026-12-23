@@ -10,6 +10,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.Stack;
+import java.util.regex.Pattern;
+import java.util.regex.Matcher;
 
 import org.apache.log4j.Logger;
 import org.jsoup.nodes.Document;
@@ -50,6 +52,8 @@ public class DagStyleApplier {
     
     
     public static String[] EDGE_LABEL_VARIABLES = new String[] { "breakLabel", "continueLabel" };
+
+    private Pattern rgbColorPattern = Pattern.compile("rgb\\(([0-9]+), ([0-9]+), ([0-9]+)\\)");
     
     public DagStyleApplier(Dag dag, DagSubgraph root) {
         this.dag = dag;
@@ -598,7 +602,6 @@ public class DagStyleApplier {
     }
     
     private void setDagStyles(Document document, CSSStyleSheet stylesheet, boolean setIds) {
-
         // copy the calculated styles from the DOM back into the gvStyles field
         final CSSOMParser inlineParser = new CSSOMParser();
         inlineParser.setErrorHandler( new ExceptionErrorHandler() );
@@ -623,16 +626,18 @@ public class DagStyleApplier {
                     if (dagSubgraph != null) {
                         for (int i=0; i<declaration.getLength(); i++) {
                             String prop = declaration.item(i);
+                            String value = getGraphvizValue(prop, declaration.getPropertyValue(prop));
+                            
                             if (tagName.equals("graph") || tagName.equals("subgraph")) {
-                                logger.debug("setting graph prop " + prop + " to " + declaration.getPropertyValue(prop));
-                                dagSubgraph.gvStyles.put(prop,  declaration.getPropertyValue(prop));
+                                logger.debug("setting graph prop " + prop + " to " + value);
+                                dagSubgraph.gvStyles.put(prop, value);
 
                             } else if (tagName.equals("graphNode")) {
-                                logger.debug("setting graphNode prop " + prop + " to " + declaration.getPropertyValue(prop));
-                                dagSubgraph.gvNodeStyles.put(prop,  declaration.getPropertyValue(prop));
+                                logger.debug("setting graphNode prop " + prop + " to " + value);
+                                dagSubgraph.gvNodeStyles.put(prop, value);
                             } else if (tagName.equals("graphEdge")) {
-                                logger.debug("setting graphEdge prop " + prop + " to " + declaration.getPropertyValue(prop));
-                                dagSubgraph.gvEdgeStyles.put(prop,  declaration.getPropertyValue(prop));
+                                logger.debug("setting graphEdge prop " + prop + " to " + value);
+                                dagSubgraph.gvEdgeStyles.put(prop, value);
                             }
                         }
                         if ((tagName.equals("graph") || tagName.equals("subgraph")) && setIds) {
@@ -642,8 +647,9 @@ public class DagStyleApplier {
                     } else if (dagNode != null) {
                         for (int i=0; i<declaration.getLength(); i++) {
                             String prop = declaration.item(i);
-                            logger.debug("setting " + dagNode.name + " prop " + prop + " to " + declaration.getPropertyValue(prop));
-                            dagNode.gvStyles.put(prop,  declaration.getPropertyValue(prop));
+                            String value = getGraphvizValue(prop, declaration.getPropertyValue(prop));
+                            logger.debug("setting " + dagNode.name + " prop " + prop + " to " + value);
+                            dagNode.gvStyles.put(prop, value);
                         }
                         if (setIds) {
                             setIdLabel(dagNode);
@@ -651,8 +657,9 @@ public class DagStyleApplier {
                     } else if (dagEdge != null) {
                         for (int i=0; i<declaration.getLength(); i++) {
                             String prop = declaration.item(i);
-                            logger.debug("setting dagEdge prop " + prop + " to " + declaration.getPropertyValue(prop));
-                            dagEdge.gvStyles.put(prop,  declaration.getPropertyValue(prop));
+                            String value = getGraphvizValue(prop, declaration.getPropertyValue(prop));
+                            logger.debug("setting dagEdge prop " + prop + " to " + value);
+                            dagEdge.gvStyles.put(prop,  value);
                         }
                         if (setIds) {
                             setIdLabel(dagEdge);
@@ -662,7 +669,23 @@ public class DagStyleApplier {
                 }
             }
 
-            @Override
+            // steadystate css parser converts hex colors #rrggbb to 'rgb(r, g, b)', which graphviz doesn't use
+            // so convert it back
+            // (see https://graphviz.org/docs/attr-types/color/ )
+            private String getGraphvizValue(String prop, String value) {
+                if ("color".equals(prop)) {
+                	Matcher m = rgbColorPattern.matcher(value);
+                	if (m.matches()) {
+                		int r = Integer.parseInt(m.group(1));
+                		int g = Integer.parseInt(m.group(2));
+                		int b = Integer.parseInt(m.group(3));
+                		value = "\"#" + String.format("%02X", r) +  String.format("%02X", g) + String.format("%02X", b) + "\"";
+                	}
+                }
+                return value;
+			}
+
+			@Override
             public void tail( Node node, int depth ) {}
         }, document.body() );
         

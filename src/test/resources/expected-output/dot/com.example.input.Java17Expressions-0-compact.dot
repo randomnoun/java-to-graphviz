@@ -1,0 +1,74 @@
+digraph G {
+  node [
+    shape = rect;
+    fontname = "Handlee";
+  ]
+  edge [
+    fontname = "Handlee";
+  ]
+  bgcolor = transparent;
+  fontname = "Handlee";
+  compound = true;
+  c_21 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  if_22 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_22 [
+    class = "infixExpression infixConditional";
+    label = "&&";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  if_24 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  m_29 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_22 -> if_22 [
+    label="false";
+  ];
+  c_21 -> s_22;
+  if_22 -> if_24 [
+    label="N";
+  ];
+  if_22 -> m_29 [
+    label="Y";
+  ];
+  if_24 -> m_29 [
+    label="Y";
+  ];
+
+  subgraph cluster_m_10 {
+    label="method testTextBlock";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+   
+  }
+  subgraph cluster_m_20 {
+    label="method testInstanceofPattern";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_21; if_22; s_22; if_24; m_29;
+  }
+}
+

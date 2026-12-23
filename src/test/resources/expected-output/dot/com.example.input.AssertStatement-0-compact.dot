@@ -1,0 +1,98 @@
+digraph G {
+  node [
+    shape = rect;
+    fontname = "Handlee";
+  ]
+  edge [
+    fontname = "Handlee";
+  ]
+  bgcolor = transparent;
+  fontname = "Handlee";
+  compound = true;
+  c_21 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  assert_22 [
+    class = "assert";
+    label = " Assert";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  c_28 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  assert_29 [
+    class = "assert";
+    label = " Assert";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  c_35 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  assert_37 [
+    class = "assert";
+    label = " Assert";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  c_21 -> assert_22;
+  c_28 -> assert_29;
+  c_35 -> assert_37;
+
+  subgraph cluster_m_15 {
+    label="method theOnesWeDontKnowWeDontKnow";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+   
+  }
+  subgraph cluster_m_20 {
+    label="method testKnownKnowns";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_21; assert_22;
+  }
+  subgraph cluster_m_27 {
+    label="method testKnownUnknowns";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_28; assert_29;
+  }
+  subgraph cluster_m_34 {
+    label="method testUnknownUnknowns";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_35;
+    subgraph cluster_t_body_36 {
+      label="body";
+      labeljust = "l";
+      ranksep = 0.5;
+      pencolor = black;
+      assert_37;
+    }
+    subgraph cluster_t_catch_39 {
+      label="catch AssertionError ae";
+      labeljust = "l";
+      ranksep = 0.5;
+      pencolor = black;
+     
+    }
+  }
+}
+

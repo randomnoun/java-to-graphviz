@@ -447,12 +447,12 @@ digraph G {
     color = red;
     style = dashed;
   ];
+  if_85 -> s_87_2 [
+    label="Y";
+  ];
   case_37 -> m_55 [
     label="N";
     color = maroon;
-  ];
-  if_85 -> s_87_2 [
-    label="Y";
   ];
   case_37 -> if_41 [
     label="N";

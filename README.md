@@ -9,6 +9,8 @@ unmaintainable mess but it still needs to be documented somehow.
 
 You can annotate the generated diagram using specially-formatted comments. 
 
+It needs java 21 or later to run ( that's what the eclipse parser it uses needs ), but can parse source code up to java 26; see the `--source` option.
+
 Here's the type of output it can produce:
 
 |  AST node |  Sample code | Diagram |
@@ -28,6 +30,15 @@ Here's the type of output it can produce:
 | AnonymousClassDeclaration | <pre>// gv-graph<br/>{<br/>    println(new Predicate<Integer>() {<br/>        @Override<br/>        public boolean test(Integer n) {<br/>            return n % 2 == 0;<br/>        }<br/>        <br/>    }.test(99));<br/>}</pre> | ![](https://raw.githubusercontent.com/randomnoun/java-to-graphviz/master/src/site/readme/com.example.input.AllTheControlFlowNodes-12.png) |
 | LamdaExpression | <pre>// gv-graph<br/>{<br/>    Predicate<Integer> isEven = (Integer n) -> n % 2 == 0;<br/>    println(isEven.test(99));<br/>}</pre> | ![](https://raw.githubusercontent.com/randomnoun/java-to-graphviz/master/src/site/readme/com.example.input.AllTheControlFlowNodes-13.png) |
 | TryStatement (with resources) | <pre>// gv-graph<br/>{<br/>    try (InputStream is =<br/>      new FileInputStream("test-in.txt")) {<br/>        OutputStream os =<br/>          new FileOutputStream("test-out.txt");<br/>    } catch (IOException ioe) {<br/>        println("ioexception");<br/>    } finally {<br/>        println("finally");<br/>    }<br/>}</pre> | ![](https://raw.githubusercontent.com/randomnoun/java-to-graphviz/master/src/site/readme/com.example.input.AllTheControlFlowNodes-15.png) |
+| Switch<br/>(rules) | <pre>// gv-graph<br/>{<br/>    before();<br/>    switch(i) {<br/>        case 0, 1 -&gt; println();<br/>        default -&gt; println(i);<br/>    }<br/>    after();<br/>}</pre> | ![](https://raw.githubusercontent.com/randomnoun/java-to-graphviz/master/src/site/readme/com.example.input.AllTheControlFlowNodes-16.png) |
+| SwitchExpression | <pre>// gv-graph<br/>{<br/>    int size = switch(i) {<br/>        case 0, 1 -&gt; 10;<br/>        default -&gt; {<br/>            println();<br/>            yield 20;<br/>        }<br/>    };<br/>    println(size);<br/>}</pre> | ![](https://raw.githubusercontent.com/randomnoun/java-to-graphviz/master/src/site/readme/com.example.input.AllTheControlFlowNodes-17.png) |
+| For<br/>(no condition) | <pre>// gv-graph<br/>{<br/>    before();<br/>    for (;;) {<br/>        println(i);<br/>        if (condition) {<br/>            break;<br/>        }<br/>    }<br/>    after();<br/>}</pre> | ![](https://raw.githubusercontent.com/randomnoun/java-to-graphviz/master/src/site/readme/com.example.input.AllTheControlFlowNodes-18.png) |
+| Labeled | <pre>// gv-graph<br/>{<br/>    before();<br/>    skip: {<br/>        if (condition) {<br/>            break skip;<br/>        }<br/>        println();<br/>    }<br/>    after();<br/>}</pre> | ![](https://raw.githubusercontent.com/randomnoun/java-to-graphviz/master/src/site/readme/com.example.input.AllTheControlFlowNodes-19.png) |
+| Assert | <pre>// gv-graph<br/>{<br/>    before();<br/>    assert condition : "condition failed";<br/>    after();<br/>}</pre> | ![](https://raw.githubusercontent.com/randomnoun/java-to-graphviz/master/src/site/readme/com.example.input.AllTheControlFlowNodes-20.png) |
+| Throw | <pre>// gv-graph<br/>{<br/>    before();<br/>    if (condition) {<br/>        throw new IllegalStateException("condition is true");<br/>    }<br/>    after();<br/>}</pre> | ![](https://raw.githubusercontent.com/randomnoun/java-to-graphviz/master/src/site/readme/com.example.input.AllTheControlFlowNodes-21.png) |
+| TypeDeclarationStatement<br/>(local class) | <pre>// gv-graph<br/>{<br/>    before();<br/>    class Helper {<br/>        void help() {<br/>            println();<br/>        }<br/>    }<br/>    new Helper().help();<br/>    after();<br/>}</pre> | ![](https://raw.githubusercontent.com/randomnoun/java-to-graphviz/master/src/site/readme/com.example.input.AllTheControlFlowNodes-22.png) |
+| InstanceofExpression<br/>(pattern) | <pre>// gv-graph<br/>{<br/>    Object o = "text";<br/>    if (o instanceof String s) {<br/>        println(s);<br/>    }<br/>}</pre> | ![](https://raw.githubusercontent.com/randomnoun/java-to-graphviz/master/src/site/readme/com.example.input.AllTheControlFlowNodes-23.png) |
+| Switch<br/>(patterns) | <pre>// gv-graph<br/>{<br/>    Object o = "text";<br/>    switch (o) {<br/>        case String s when s.isEmpty() -&gt; println();<br/>        case String s -&gt; println(s);<br/>        default -&gt; println(i);<br/>    }<br/>    after();<br/>}</pre> | ![](https://raw.githubusercontent.com/randomnoun/java-to-graphviz/master/src/site/readme/com.example.input.AllTheControlFlowNodes-24.png) |
 
 
 [//]: # (The markdown source for this table is an abomination. I blame github.)
@@ -186,7 +197,7 @@ There are some elements and attributes in that DOM which are created automatical
 | graph | The `graph` element represents an entire graphviz diagram. Styles applied to this node are set on the graphviz `digraph` |
 | graphNode | The `graphNode` element represents the [default node styles](https://graphviz.org/doc/info/lang.html). Styles applied to this node are set on a `node` object in the `digraph`. <br/>Note you could also apply styles to all nodes by using a `.node` selector in a CSS rule. There's pros and cons to each approach. |
 | graphEdge | The `graphEdge` element represents the [default edge styles](https://graphviz.org/doc/info/lang.html). Styles applied to this node are set on an `edge` object in the `digraph`.  <br/>Note you could also apply styles to all edges by using an `.edge` selector in a CSS rule. There's pros and cons to each approach. |
-| node | Each `node` represents a node in the DAG, which usually represents a node in the AST. `node`s created from AST nodes will have a class attribute containing the AST type ( e.g. `methodDeclaration` for a [MethodDeclaration](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/MethodDeclaration.html) ) |
+| node | Each `node` represents a node in the DAG, which usually represents a node in the AST. `node`s created from AST nodes will have a class attribute containing the AST type ( e.g. `methodDeclaration` for a [MethodDeclaration](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/MethodDeclaration.html) ) |
 | edge | Each `edge` represents an edge in the DAG. Edges may have other classes assigned by the specific Edger implementation ( e.g. the ControlFlowEdger will add 'true' and 'false' classes to edges leading out of 'if' nodes ) |
 
 There are a few **standard attributes** on every node / edge:
@@ -256,6 +267,11 @@ These attributes can also be referenced within `gv-labelFormat` and `gv-xlabelFo
 | continue | edge | continue | The edge from a break statement will have the continue class |
 | return | edge | return | The edge from a return statement will have the return class |
 | throw | edge | throw | The edge from a throw statement will have the throw class |
+| yield | edge | yield | The edge from a yield statement ( including the implicit yield of a rule-style `case x -> y;` in a switch expression ) to the end of the switch expression will have the `yield` class |
+| yield | node | implicit | The implicit yield of a rule-style case in a switch expression, which has the `yield` and `implicit` classes. In a switch *statement* these are drawn as `expressionStatement` nodes |
+| assert | edge | assert, true | The edge connecting an assert condition to the next statement will have `assert` and `true` classes |
+| assert | edge | assert, false | The edge connecting an assert condition to the evaluation of its message ( or to the thrown AssertionError if there is no message ) will have `assert` and `false` classes. If there is no message, it will also have a `throw` class |
+| typeDeclarationStatement | edge | localTypeDeclaration | The edge from a local class declaration to each of the members of that class. This isn't a control flow edge, so should be transparent in the CSS |
 | if | edge | if, true | The edge connecting an if expression to the if body will have `if` and `true` classes |
 | if | edge | if, false | The edge connecting an if expression to the else body (or the next statement if there is no else) will have `if` and `false` classes |
 | for | edge | for, true | The edge connecting a for expression to the repeating block will have `for` and `true` classes |
@@ -277,6 +293,9 @@ These attributes can also be referenced within `gv-labelFormat` and `gv-xlabelFo
 | switchCase | edge | switchCase, default | The default case will have `switchCase` and `default` classes |
 | switchCase | edge | switch, fallthrough | A fallthrough edge from one switch case to the next will have `switch` and `fallthrough` classes |
 | switch | edge | switch, false | If the switch does not have a default case, an edge from the switch node to the next statement will have the `switch` and `false` classes |
+| typePattern, recordPattern, eitherOrMultiPattern, nullPattern | node | pattern | A pattern in a case label is drawn as a single node, labelled with the text of the pattern ( e.g. `String s` or `Point(int x, int y)` ) |
+| guardedPattern | edge | patternGuard | The edge between a pattern and its `when` guard expression. The guardedPattern node itself isn't drawn |
+| implicitTypeDeclaration | node | class, implicit | The class that java makes up for a compact source file, which has no class declaration |
 | lambdaExpression | edge | lambdaEntry | The edge from the lambdaExpression node to the block will have a `lambdaEntry` class |
 | - | node | lambdaExpression, end | An artifical node is created at the end of each lambdaExpression ( so that all the 'return' edges have something to flow to ), which has `lambdaExpression` and `end` classes  |
 | booleanLiteral, numberLiteral, characterLiteral, nullLiteral, typeLiteral, stringLiteral  | node | literal | All literalExpression subclasses have a `literal` class |
@@ -300,75 +319,86 @@ These attributes can also be referenced within `gv-labelFormat` and `gv-xlabelFo
 
 classNames in the DOM that are generated from AST nodes are listed below. These classNames are the eclipse parser AST class name name with the word "Statement" removed and their first letter lower-cased; e.g. IfStatement nodes are given the className 'if'. ExpressionStatements retain the "Statement" suffix, to differentiate ExpressionStatements from Expressions.
 
-* [`typeDeclaration`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/TypeDeclaration.html)
-* [`methodDeclaration`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/MethodDeclaration.html)
-* [`variableDeclarationFragment`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/VariableDeclarationFragment.html)
-* [`block`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/Block.html)
-* [`synchronized`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/Synchronized.html)
-* [`if`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/IfStatement.html)
-* [`try`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/TryStatement.html)
-* [`for`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ForStatement.html)
-* [`enhancedFor`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/EnhancedForStatement.html)
-* [`switch`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/SwitchStatement.html)
-* [`switchCase`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/SwitchCase.html)
-* [`break`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/BreakStatement.html)
-* [`while`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/WhileStatement.html)
-* [`continue`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ContinueStatement.html)
-* [`do`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/DoStatement.html)
-* [`return`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ReturnStatement.html)
-* [`throw`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ThrowStatement.html)
-* [`catchClause`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/CatchClause.html)
-* [`labeled`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/LabeledStatement.html)
-* [`expressionStatement`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ExpressionStatement.html)
-* [`variableDeclaration`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/VariableDeclaration.html)
-* [`singleVariableDeclaration`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/SingleVariableDeclaration.html)
-* [`constructorInvocation`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ConstructorInvocation.html)
-* [`superConstructorInvocation`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/SuperConstructorInvocation.html)
-* [`assert`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/AssertStatement.html)
-* [`empty`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/EmptyStatement.html)
+* [`typeDeclaration`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/TypeDeclaration.html)
+* [`methodDeclaration`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/MethodDeclaration.html)
+* [`initializer`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/Initializer.html) ( static and instance initializer blocks, which are drawn like methods )
+* [`enumDeclaration`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/EnumDeclaration.html)
+* [`recordDeclaration`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/RecordDeclaration.html)
+* [`typeDeclarationStatement`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/TypeDeclarationStatement.html) ( local classes, records, enums and interfaces; this keeps the "Statement" suffix to differentiate it from the `typeDeclaration` inside it )
+* [`implicitTypeDeclaration`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ImplicitTypeDeclaration.html) ( the class in a compact source file )
+* [`variableDeclarationFragment`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/VariableDeclarationFragment.html)
+* [`block`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/Block.html)
+* [`synchronized`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/SynchronizedStatement.html)
+* [`if`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/IfStatement.html)
+* [`try`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/TryStatement.html)
+* [`for`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ForStatement.html)
+* [`enhancedFor`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/EnhancedForStatement.html)
+* [`switch`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/SwitchStatement.html)
+* [`switchCase`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/SwitchCase.html)
+* [`break`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/BreakStatement.html)
+* [`while`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/WhileStatement.html)
+* [`continue`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ContinueStatement.html)
+* [`do`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/DoStatement.html)
+* [`return`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ReturnStatement.html)
+* [`throw`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ThrowStatement.html)
+* [`yield`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/YieldStatement.html)
+* [`catchClause`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/CatchClause.html)
+* [`labeled`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/LabeledStatement.html)
+* [`expressionStatement`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ExpressionStatement.html)
+* [`variableDeclaration`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/VariableDeclaration.html)
+* [`singleVariableDeclaration`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/SingleVariableDeclaration.html)
+* [`constructorInvocation`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ConstructorInvocation.html)
+* [`superConstructorInvocation`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/SuperConstructorInvocation.html)
+* [`assert`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/AssertStatement.html)
+* [`empty`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/EmptyStatement.html)
 * `comment`
 
 
 All expressions are subclasses of Expression. The expression classNames are:
 
 * literal-ish
-    * [`booleanLiteral`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/BooleanLiteral.html)
-    * [`characterLiteral`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/CharacterLiteral.html)
-    * [`numberLiteral`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/NumberLiteral.html)
-    * [`nullLiteral`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/NullLiteral.html)
-    * [`typeLiteral`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/TypeLiteral.html)
-    * [`stringLiteral`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/StringLiteral.html)
+    * [`booleanLiteral`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/BooleanLiteral.html)
+    * [`characterLiteral`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/CharacterLiteral.html)
+    * [`numberLiteral`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/NumberLiteral.html)
+    * [`nullLiteral`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/NullLiteral.html)
+    * [`typeLiteral`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/TypeLiteral.html)
+    * [`stringLiteral`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/StringLiteral.html)
+    * [`textBlock`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/TextBlock.html)
 * name-ish
-    * [`simpleName`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/SimpleName.html)
-    * [`qualifiedName`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/QualifiedName.html)
-    * [`thisExpression`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ThisExpression.html)
-    * [`creationReference`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/CreationReference.html)
-    * [`expressionMethodReference`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ExpressionMethodReference.html)
-    * [`superMethodReference`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/SuperMethodReference.html)
-    * [`typeMethodReference`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/TypeMethodReference.html)
+    * [`simpleName`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/SimpleName.html)
+    * [`qualifiedName`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/QualifiedName.html)
+    * [`thisExpression`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ThisExpression.html)
+    * [`creationReference`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/CreationReference.html)
+    * [`expressionMethodReference`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ExpressionMethodReference.html)
+    * [`superMethodReference`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/SuperMethodReference.html)
+    * [`typeMethodReference`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/TypeMethodReference.html)
 * control flow-ish
-    * [`methodInvocation`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/MethodInvocation.html)
-    * [`superMethodInvocation`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/SuperMethodInvocation.html)
-    * [`conditionalExpression`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ConditionalExpression.html)
-    * [`lambdaExpression`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/LambdaExpression.html)
+    * [`methodInvocation`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/MethodInvocation.html)
+    * [`superMethodInvocation`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/SuperMethodInvocation.html)
+    * [`conditionalExpression`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ConditionalExpression.html)
+    * [`lambdaExpression`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/LambdaExpression.html)
+    * [`switchExpression`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/SwitchExpression.html)
 * evaluation-ish    
-    * [`infixExpression`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/InfixExpression.html)
-    * [`parenthesizedExpression`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ParenthesizedExpression.html)
-    * [`prefixExpression`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/PrefixExpression.html)
-    * [`postfixExpression`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/PostfixExpression.html)
-    * [`instanceofExpression`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/InstanceofExpression.html)
-    * [`castExpression`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/CastExpression.html)
+    * [`infixExpression`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/InfixExpression.html)
+    * [`parenthesizedExpression`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ParenthesizedExpression.html)
+    * [`prefixExpression`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/PrefixExpression.html)
+    * [`postfixExpression`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/PostfixExpression.html)
+    * [`instanceofExpression`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/InstanceofExpression.html)
+    * [`patternInstanceofExpression`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/PatternInstanceofExpression.html) ( e.g. `o instanceof String s` )
+    * [`typePattern`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/TypePattern.html), [`recordPattern`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/RecordPattern.html), [`eitherOrMultiPattern`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/EitherOrMultiPattern.html), [`nullPattern`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/NullPattern.html) ( patterns in switch cases )
+    * [`guardedPattern`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/GuardedPattern.html) ( a pattern followed by `when` and a condition )
+    * [`castExpression`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/CastExpression.html)
 * creation-ish
-    * [`variableDeclarationExpression`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/VariableDeclarationExpression.html)
-    * [`arrayCreation`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ArrayCreation.html)
-    * [`arrayInitializer`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ArrayInitializer.html)
-    * [`classInstanceCreation`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ClassInstanceCreation.html) ( also control flow-ish )
+    * [`variableDeclarationExpression`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/VariableDeclarationExpression.html)
+    * [`arrayCreation`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ArrayCreation.html)
+    * [`arrayInitializer`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ArrayInitializer.html)
+    * [`classInstanceCreation`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ClassInstanceCreation.html) ( also control flow-ish )
 * access-ish    
-    * [`fieldAccess`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/FieldAccess.html)
-    * [`arrayAccess`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ArrayAccess.html)
-    * [`superFieldAccess`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/SuperFieldAccess.html)
+    * [`fieldAccess`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/FieldAccess.html)
+    * [`arrayAccess`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/ArrayAccess.html)
+    * [`superFieldAccess`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/SuperFieldAccess.html)
 * modification-ish
-    * [`assignment`](https://www.ibm.com/docs/en/rational-soft-arch/9.5?topic=SS8PJ7_9.5.0/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/Assignment.html)
+    * [`assignment`](https://help.eclipse.org/latest/topic/org.eclipse.jdt.doc.isv/reference/api/org/eclipse/jdt/core/dom/Assignment.html)
 
 
 Note this still isn't a complete list of all AST nodes yet, but it's most of them.
@@ -495,7 +525,8 @@ where [options] are:
                                   "{basename}.html" for dom output
                              default is stdout
  --source   -s version       set Java source language version ( 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7,
-                               8, 9, 10, 11, 12, 13, 14, 15, 16 )
+                               8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26 )
+                             default is 25
 
  --base-css -b url           replace base css with url ( relative to classpath, then file:///./ )
                                default = JavaToGraphviz.css
@@ -565,6 +596,7 @@ DONE
 * seeing I"m going to the trouble of creating a DOM to apply styles maybe dump that as well, &/or the AST tree. apply styles to AST nodes vs dag nodes ?
 * lambdas, anonymous classes, and example images in the readme
 * a maven plugin to generate these things during your build process. 
+* add support for most of the AST node types, and bump language support up to JDK 26
 
 TODO
 
@@ -586,12 +618,14 @@ The compact graphviz and PNG outputs are generated from the same source file, wi
 
 |  Java source | Graphviz | PNG | Compact Graphviz | Compact PNG |
 |--|:--:|:--:|:--:|:--:|
+| [AssertStatement.java](src/test/java/com/example/input/AssertStatement.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.AssertStatement-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.AssertStatement-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.AssertStatement-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.AssertStatement-0-compact.png) |
 | [CommentAttribution.java](src/test/java/com/example/input/CommentAttribution.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.CommentAttribution-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.CommentAttribution-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.CommentAttribution-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.CommentAttribution-0-compact.png) | 
 | [Constructor.java](src/test/java/com/example/input/Constructor.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.Constructor-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.Constructor-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.Constructor-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.Constructor-0-compact.png) | 
 | [ContinueBreakLabelA.java](src/test/java/com/example/input/ContinueBreakLabelA.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.ContinueBreakLabelA-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.ContinueBreakLabelA-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.ContinueBreakLabelA-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.ContinueBreakLabelA-0-compact.png) | 
 | [ContinueBreakLabelB.java](src/test/java/com/example/input/ContinueBreakLabelB.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.ContinueBreakLabelB-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.ContinueBreakLabelB-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.ContinueBreakLabelB-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.ContinueBreakLabelB-0-compact.png) | 
 | [ContinueBreakRank.java](src/test/java/com/example/input/ContinueBreakRank.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.ContinueBreakRank-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.ContinueBreakRank-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.ContinueBreakRank-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.ContinueBreakRank-0-compact.png) | 
 | [DoStatement.java](src/test/java/com/example/input/DoStatement.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.DoStatement-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.DoStatement-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.DoStatement-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.DoStatement-0-compact.png) | 
+| [EnumRecordInterface.java](src/test/java/com/example/input/EnumRecordInterface.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.EnumRecordInterface-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.EnumRecordInterface-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.EnumRecordInterface-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.EnumRecordInterface-0-compact.png) |
 | [Expressions.java](src/test/java/com/example/input/Expressions.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.Expressions-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.Expressions-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.Expressions-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.Expressions-0-compact.png) | 
 | [Expressions1.java](src/test/java/com/example/input/Expressions1.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.Expressions1-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.Expressions1-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.Expressions1-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.Expressions1-0-compact.png) | 
 | [Expressions2.java](src/test/java/com/example/input/Expressions2.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.Expressions2-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.Expressions2-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.Expressions2-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.Expressions2-0-compact.png) | 
@@ -600,18 +634,30 @@ The compact graphviz and PNG outputs are generated from the same source file, wi
 | [Expressions4.java](src/test/java/com/example/input/Expressions4.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.Expressions4-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.Expressions4-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.Expressions4-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.Expressions4-0-compact.png) | 
 | [Expressions5.java](src/test/java/com/example/input/Expressions5.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.Expressions5-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.Expressions5-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.Expressions5-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.Expressions5-0-compact.png) | 
 | [Expressions6.java](src/test/java/com/example/input/Expressions6.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.Expressions6-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.Expressions6-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.Expressions6-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.Expressions6-0-compact.png) | 
+| [FlexibleConstructor.java](src/test/java/com/example/input/FlexibleConstructor.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.FlexibleConstructor-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.FlexibleConstructor-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.FlexibleConstructor-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.FlexibleConstructor-0-compact.png) |
+| [ForeverStatement.java](src/test/java/com/example/input/ForeverStatement.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.ForeverStatement-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.ForeverStatement-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.ForeverStatement-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.ForeverStatement-0-compact.png) |
 | [ForStatement.java](src/test/java/com/example/input/ForStatement.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.ForStatement-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.ForStatement-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.ForStatement-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.ForStatement-0-compact.png) | 
 | [IfStatement.java](src/test/java/com/example/input/IfStatement.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.IfStatement-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.IfStatement-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.IfStatement-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.IfStatement-0-compact.png) | 
 | [IfStatementExternalCss.java](src/test/java/com/example/input/IfStatementExternalCss.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.IfStatementExternalCss-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.IfStatementExternalCss-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.IfStatementExternalCss-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.IfStatementExternalCss-0-compact.png) | 
 | [IfStatementFlip.java](src/test/java/com/example/input/IfStatementFlip.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.IfStatementFlip-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.IfStatementFlip-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.IfStatementFlip-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.IfStatementFlip-0-compact.png) | 
+| [ImplicitClass.java](src/test/java/com/example/input/ImplicitClass.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.ImplicitClass-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.ImplicitClass-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.ImplicitClass-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.ImplicitClass-0-compact.png) |
+| [InitializerBlocks.java](src/test/java/com/example/input/InitializerBlocks.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.InitializerBlocks-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.InitializerBlocks-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.InitializerBlocks-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.InitializerBlocks-0-compact.png) |
+| [Java17Expressions.java](src/test/java/com/example/input/Java17Expressions.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.Java17Expressions-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.Java17Expressions-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.Java17Expressions-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.Java17Expressions-0-compact.png) |
+| [LabeledStatements.java](src/test/java/com/example/input/LabeledStatements.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.LabeledStatements-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.LabeledStatements-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.LabeledStatements-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.LabeledStatements-0-compact.png) |
+| [LocalTypes.java](src/test/java/com/example/input/LocalTypes.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.LocalTypes-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.LocalTypes-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.LocalTypes-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.LocalTypes-0-compact.png) |
 | [MethodChain.java](src/test/java/com/example/input/MethodChain.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.MethodChain-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.MethodChain-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.MethodChain-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.MethodChain-0-compact.png) | 
 | [MultipleGraphs.java](src/test/java/com/example/input/MultipleGraphs.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.MultipleGraphs-0.dot)<br/>[graphviz](src/test/resources/expected-output/dot/com.example.input.MultipleGraphs-1.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.MultipleGraphs-0.png)<br/>[PNG](src/test/resources/expected-output/png/com.example.input.MultipleGraphs-1.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.MultipleGraphs-0-compact.dot)<br/>[graphviz](src/test/resources/expected-output/dot/com.example.input.MultipleGraphs-1-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.MultipleGraphs-0-compact.png)<br/>[PNG](src/test/resources/expected-output/png/com.example.input.MultipleGraphs-1-compact.png) | 
+| [PatternSwitch.java](src/test/java/com/example/input/PatternSwitch.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.PatternSwitch-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.PatternSwitch-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.PatternSwitch-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.PatternSwitch-0-compact.png) |
+| [SwitchArrow.java](src/test/java/com/example/input/SwitchArrow.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.SwitchArrow-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.SwitchArrow-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.SwitchArrow-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.SwitchArrow-0-compact.png) |
+| [Switcheroo.java](src/test/java/com/example/input/Switcheroo.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.Switcheroo-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.Switcheroo-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.Switcheroo-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.Switcheroo-0-compact.png) |
 | [SwitchStatement.java](src/test/java/com/example/input/SwitchStatement.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.SwitchStatement-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.SwitchStatement-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.SwitchStatement-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.SwitchStatement-0-compact.png) | 
 | [SwitchStatement2.java](src/test/java/com/example/input/SwitchStatement2.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.SwitchStatement2-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.SwitchStatement2-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.SwitchStatement2-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.SwitchStatement2-0-compact.png) | 
 | [SynchronizeStatement.java](src/test/java/com/example/input/SynchronizeStatement.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.SynchronizeStatement-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.SynchronizeStatement-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.SynchronizeStatement-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.SynchronizeStatement-0-compact.png) | 
+| [ThrowStatement.java](src/test/java/com/example/input/ThrowStatement.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.ThrowStatement-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.ThrowStatement-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.ThrowStatement-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.ThrowStatement-0-compact.png) |
 | [TryCatchFinallyStatement.java](src/test/java/com/example/input/TryCatchFinallyStatement.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.TryCatchFinallyStatement-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.TryCatchFinallyStatement-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.TryCatchFinallyStatement-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.TryCatchFinallyStatement-0-compact.png) | 
 | [TryCatchStatement.java](src/test/java/com/example/input/TryCatchStatement.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.TryCatchStatement-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.TryCatchStatement-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.TryCatchStatement-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.TryCatchStatement-0-compact.png) | 
 | [TryWithReourcesStatement.java](src/test/java/com/example/input/TryWithReourcesStatement.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.TryWithReourcesStatement-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.TryWithReourcesStatement-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.TryWithReourcesStatement-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.TryWithReourcesStatement-0-compact.png) | 
+| [UnnamedVariables.java](src/test/java/com/example/input/UnnamedVariables.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.UnnamedVariables-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.UnnamedVariables-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.UnnamedVariables-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.UnnamedVariables-0-compact.png) |
 | [UserDefinedSubgraphs.java](src/test/java/com/example/input/UserDefinedSubgraphs.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.UserDefinedSubgraphs-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.UserDefinedSubgraphs-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.UserDefinedSubgraphs-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.UserDefinedSubgraphs-0-compact.png) | 
 | [WhileStatement.java](src/test/java/com/example/input/WhileStatement.java) | [graphviz](src/test/resources/expected-output/dot/com.example.input.WhileStatement-0.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.WhileStatement-0.png) | [graphviz](src/test/resources/expected-output/dot/com.example.input.WhileStatement-0-compact.dot) | [PNG](src/test/resources/expected-output/png/com.example.input.WhileStatement-0-compact.png) | 
 

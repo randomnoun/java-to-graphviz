@@ -109,6 +109,12 @@ node.do {
     shape : diamond; 
 }
 
+node.assert {
+	gv-idFormat: "assert_${lineNumber}";
+    gv-wordwrap: 20;
+    shape : diamond;
+}
+
 node.enhancedFor {
 	gv-idFormat: "for_${lineNumber}";
     gv-wordwrap: 10;
@@ -136,6 +142,7 @@ node.numberLiteral,
 node.characterLiteral,
 node.nullLiteral,
 node.typeLiteral,
+node.textBlock,
 node.stringLiteral { gv-labelFormat: "${literalValue}"; }
 
 /* name-ish */
@@ -174,6 +181,14 @@ node.postfixExpression { gv-labelFormat: "postfixOp ${operatorToken}"; }
 /* ParenthesizedExpressions aren't included in the dag */
 node.castExpression { gv-labelFormat: "cast ${type}"; }
 node.instanceofExpression { gv-labelFormat: "instanceof ${type}"; }
+node.patternInstanceofExpression { gv-labelFormat: "instanceof ${type}"; } /* ${type} includes the pattern variable */
+
+/* patterns in switch cases; ${type} is the text of the entire pattern e.g. "String s" or "Point(int x, int y)" */
+node.typePattern,
+node.recordPattern,
+node.eitherOrMultiPattern,
+node.nullPattern { gv-labelFormat: "${type}"; }
+edge.patternGuard { gv-labelFormat: "when"; }
 
 /* creation-ish */
 
@@ -242,6 +257,19 @@ node.methodDeclaration > subgraph {
   pencolor : transparent;
 }
 
+
+/* static and instance initializer blocks are drawn like methods */
+node.initializer { gv-newSubgraph: true; }
+node.initializer > subgraph {
+  gv-idFormat : "cluster_init_${lineNumber}";
+  gv-labelFormat : "${methodName}";
+  pencolor : transparent;
+}
+
+/* a local class declaration is just a marker that the class members below it exist; control flow doesn't enter them */
+edge.localTypeDeclaration {
+	color: transparent;
+}
 
 /* in retrospect I reckon the methodDeclaration node should be *inside* the subgraph, which
 would make the CSS rule something like
@@ -341,6 +369,7 @@ node.synchronized > .block > subgraph {
 edge.break { color: red; gv-labelFormat: "break ${breakLabel}"; }  /* maybe not breaks in switches though ? */ 
 edge.continue { color: red; gv-labelFormat: "continue ${continueLabel}"; }
 edge.return { color: blue; gv-labelFormat: "return"; }
+edge.yield { color: red; gv-labelFormat: "yield"; } /* out of a switch expression */
 
 /* 'gv-xlabelFormat' here as labelling the throws really throws out the cluster layout. */ 
 edge.throw { color: maroon;  gv-xlabelFormat: "throw"; } /* go the broncos */
@@ -353,6 +382,9 @@ edge.back.do { gv-labelFormat: "do"; }
 
 edge.if.true { gv-labelFormat: "Y"; }
 edge.if.false { gv-labelFormat: "N"; }
+
+edge.assert.true { gv-labelFormat: "Y"; }
+edge.assert.false { gv-labelFormat: "N"; }
 
 edge.for.true { gv-labelFormat: "Y"; }
 edge.for.false { gv-labelFormat: "N"; }

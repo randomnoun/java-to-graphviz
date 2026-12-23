@@ -45,7 +45,8 @@ public class JavaToGraphvizCli {
           "                                  \"{basename}.html\" for dom output\n" +
           "                             default is stdout\n" +
           " --source   -s version       set Java source language version ( 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7,\n" +
-          "                               8, 9, 10, 11, 12, 13, 14, 15, 16 )\n" +
+          "                               8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26 )\n" +
+          "                             default is 25\n" +
           "\n" +
           " --base-css -b url           replace base css with url ( relative to classpath, then file:///./ )\n" +
           "                               default = JavaToGraphviz.css\n" +
@@ -71,7 +72,7 @@ public class JavaToGraphvizCli {
         String format = "dot";
         String outputTemplate = null;
         
-        String sourceVersion = "11";
+        String sourceVersion = "25";
         String baseCssUrl = "JavaToGraphviz.css";
         List<String> userCssUrls = new ArrayList<>();
         List<String> userCssRules = new ArrayList<>();

@@ -1,0 +1,67 @@
+digraph G_22 {
+  node [
+    shape = rect;
+    fontname = "Handlee";
+  ]
+  edge [
+    fontname = "Handlee";
+  ]
+  bgcolor = transparent;
+  fontname = "Handlee";
+  compound = true;
+  s_248_2 [
+    class = "methodInvocation";
+    label = "before()";
+    fillcolor = white;
+    style = filled;
+  ];
+  if_249 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_249 [
+    class = "simpleName";
+    label = "condition";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_250 [
+    class = "throw";
+    label = "Throw";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_250_2 [
+    class = "classInstanceCreation";
+    label = "new IllegalStateException()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_250_4 [
+    class = "stringLiteral literal";
+    label = "\"condition is true\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_252_2 [
+    class = "methodInvocation";
+    label = "after()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_248_2 -> s_249;
+  s_249 -> if_249;
+  s_250_4 -> s_250_2;
+  s_250_2 -> s_250;
+  if_249 -> s_250_4 [
+    label="Y";
+  ];
+  if_249 -> s_252_2 [
+    label="N";
+  ];
+
+}
+

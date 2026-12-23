@@ -4,7 +4,7 @@
     <parent>
         <artifactId>parent-pom</artifactId>
         <groupId>com.randomnoun.build</groupId>
-        <version>1.23</version>
+        <version>1.40</version>
     </parent>
     
     <groupId>com.randomnoun.build</groupId>
@@ -20,44 +20,30 @@
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
+            <version>4.13.2</version><!-- TODO bump to 5-->
             <scope>test</scope>
         </dependency>
-        <!-- 
-        <dependency>
-            <groupId>org.apache.logging.log4j</groupId>
-            <artifactId>log4j-1.2-api</artifactId>
-        </dependency>
-         -->
 
         <dependency>
             <groupId>com.randomnoun.common</groupId>
             <artifactId>common-public</artifactId>
-            <version>1.0.6</version>
-            <exclusions>
-                <exclusion>
-                    <groupId>org.apache.logging.log4j</groupId>
-                    <artifactId>log4j-core</artifactId>
-                </exclusion>
-                <exclusion>
-                    <groupId>org.apache.logging.log4j</groupId>
-                    <artifactId>log4j-1.2-api</artifactId>
-                </exclusion>
-            </exclusions>
+            <version>1.0.37</version>
         </dependency>
+        
         <dependency>
             <groupId>com.randomnoun.common</groupId>
             <artifactId>log4j-one</artifactId>
-            <version>0.0.4</version>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.logging.log4j</groupId>
-            <artifactId>log4j-core</artifactId>
-            <version>2.17.0</version>
+            <version>1.0.1</version>
         </dependency>
         <dependency>
             <groupId>com.randomnoun.common</groupId>
             <artifactId>log4j-one-bridge</artifactId>
-            <version>0.0.1</version>
+            <version>1.0.0</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-core</artifactId>
+            <version>2.26.1</version>
         </dependency>
 
         <!--  think this is pretty old these days 
@@ -71,7 +57,7 @@
         <dependency>
           <groupId>org.eclipse.jdt</groupId>
           <artifactId>org.eclipse.jdt.core.manipulation</artifactId>
-          <version>1.15.0</version>
+          <version>1.26.0</version>
         </dependency>
        
         <dependency>
@@ -160,8 +146,13 @@
                     </execution>
                 </executions>
                 <configuration>
-                    <!-- <failOnError>false</failOnError> -->
-                    <source>8</source>
+                    <additionalparam>-Xdoclint:none</additionalparam>
+                    <failOnError>false</failOnError>
+                    <sourcepath>src/main/java</sourcepath>
+                    <javadocDirectory>${project.basedir}/src/main/javadoc</javadocDirectory>
+                    <docfilessubdirs>true</docfilessubdirs>
+                    <author>true</author>
+                    <linksource>true</linksource>
                 </configuration>
             </plugin>
         </plugins>
@@ -174,6 +165,9 @@
                     <configuration>
                         <source>${jdk.version}</source>
                         <target>${jdk.version}</target>
+                        <!-- the test sources include samples of newer language features that we need to be able to parse -->
+                        <testSource>${jdk.test.version}</testSource>
+                        <testTarget>${jdk.test.version}</testTarget>
                         <encoding>UTF-8</encoding>
                     </configuration>
                 </plugin>
@@ -192,7 +186,10 @@
     
     
     <properties>
-        <jdk.version>17</jdk.version>
+        <!-- eclipse jdt requires java 21 or later to run -->
+        <jdk.version>21</jdk.version>
+        <!-- the version the test inputs are compiled with; they use java 22-25 syntax e.g. unnamed variables, flexible constructor bodies -->
+        <jdk.test.version>25</jdk.test.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <graalvm.version>20.3.0</graalvm.version>
         <compiler.dir>${project.build.directory}/compiler</compiler.dir>

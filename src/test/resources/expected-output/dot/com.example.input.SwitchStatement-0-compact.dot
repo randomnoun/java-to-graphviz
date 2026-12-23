@@ -301,11 +301,11 @@ digraph G {
     label="false";
   ];
   c_87 -> s_92;
+  s_92 -> case_93;
   if_60 -> m_84 [
     label="Y";
     color = maroon;
   ];
-  s_92 -> case_93;
   if_60 -> s_65 [
     label="N";
   ];

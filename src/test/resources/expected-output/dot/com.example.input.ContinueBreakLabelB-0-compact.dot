@@ -132,11 +132,11 @@ digraph G {
     label="do";
     style = dashed;
   ];
+  for_67 -> do_66;
   s_21 -> m_55 [
     label="default";
     color = maroon;
   ];
-  for_67 -> do_66;
   s_21 -> if_29 [
     label="case";
   ];

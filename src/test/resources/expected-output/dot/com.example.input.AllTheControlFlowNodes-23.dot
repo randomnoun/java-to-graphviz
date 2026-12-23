@@ -1,0 +1,72 @@
+digraph G_24 {
+  node [
+    shape = rect;
+    fontname = "Handlee";
+  ]
+  edge [
+    fontname = "Handlee";
+  ]
+  bgcolor = transparent;
+  fontname = "Handlee";
+  compound = true;
+  s_269 [
+    class = "variableDeclaration";
+    label = "VariableDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_269_3 [
+    class = "variableDeclarationFragment";
+    label = "Object o";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_269_5 [
+    class = "stringLiteral literal";
+    label = "\"text\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  if_270 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_270 [
+    class = "patternInstanceofExpression";
+    label = "instanceof String s";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_270_2 [
+    class = "simpleName";
+    label = "o";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_271_2 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_271_4 [
+    class = "simpleName";
+    label = "s";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_269 -> s_269_5;
+  s_269_5 -> s_269_3;
+  s_269_3 -> s_270_2;
+  s_270_2 -> s_270;
+  s_270 -> if_270;
+  s_271_4 -> s_271_2;
+  if_270 -> s_271_4 [
+    label="Y";
+  ];
+
+}
+

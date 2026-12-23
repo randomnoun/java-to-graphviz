@@ -189,6 +189,100 @@ public class AllTheControlFlowNodes {
 
         
         
+        // gv-graph
+        // gv-option: centralSwitch=false
+        {
+            before();
+            switch(i) {
+                case 0, 1 -> println();
+                default -> println(i);
+            }
+            after();
+        }
+
+        // gv-graph
+        {
+            int size = switch(i) {
+                case 0, 1 -> 10;
+                default -> {
+                    println();
+                    yield 20;
+                }
+            };
+            println(size);
+        }
+
+        // gv-graph
+        {
+            before();
+            for (;;) {
+                println(i);
+                if (condition) {
+                    break;
+                }
+            }
+            after();
+        }
+
+        // gv-graph
+        {
+            before();
+            skip: {
+                if (condition) {
+                    break skip;
+                }
+                println();
+            }
+            after();
+        }
+
+        // gv-graph
+        {
+            before();
+            assert condition : "condition failed";
+            after();
+        }
+
+        // gv-graph
+        {
+            before();
+            if (condition) {
+                throw new IllegalStateException("condition is true");
+            }
+            after();
+        }
+
+        // gv-graph
+        {
+            before();
+            class Helper {
+                void help() {
+                    println();
+                }
+            }
+            new Helper().help();
+            after();
+        }
+
+        // gv-graph
+        {
+            Object o = "text";
+            if (o instanceof String s) {
+                println(s);
+            }
+        }
+
+        // gv-graph
+        {
+            Object o = "text";
+            switch (o) {
+                case String s when s.isEmpty() -> println();
+                case String s -> println(s);
+                default -> println(i);
+            }
+            after();
+        }
+
         // gv-endgraph
         
         // there's more than this of course

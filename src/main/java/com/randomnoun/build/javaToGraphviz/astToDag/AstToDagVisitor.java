@@ -10,12 +10,17 @@ import java.util.regex.Pattern;
 import org.apache.log4j.Logger;
 import org.eclipse.jdt.core.dom.ASTNode;
 import org.eclipse.jdt.core.dom.ASTVisitor;
+import org.eclipse.jdt.core.dom.AbstractTypeDeclaration;
 import org.eclipse.jdt.core.dom.AnonymousClassDeclaration;
 import org.eclipse.jdt.core.dom.Block;
 import org.eclipse.jdt.core.dom.CatchClause;
 import org.eclipse.jdt.core.dom.CompilationUnit;
+import org.eclipse.jdt.core.dom.EnumDeclaration;
 import org.eclipse.jdt.core.dom.Expression;
+import org.eclipse.jdt.core.dom.ImplicitTypeDeclaration;
+import org.eclipse.jdt.core.dom.Initializer;
 import org.eclipse.jdt.core.dom.MethodDeclaration;
+import org.eclipse.jdt.core.dom.RecordDeclaration;
 import org.eclipse.jdt.core.dom.Statement;
 import org.eclipse.jdt.core.dom.TypeDeclaration;
 import org.eclipse.jdt.core.dom.VariableDeclaration;
@@ -469,12 +474,17 @@ public class AstToDagVisitor extends ASTVisitor {
             node instanceof Expression || // inside ExpressionStatements
             node instanceof VariableDeclaration ||
             node instanceof TypeDeclaration ||
+            node instanceof EnumDeclaration ||
+            node instanceof RecordDeclaration ||
+            node instanceof ImplicitTypeDeclaration || // the class that contains everything in a compact source file
+            node instanceof Initializer ||
             node instanceof AnonymousClassDeclaration
             ) {
-            
+
             DagNode dn = new DagNode();
             String clazz = Text.getLastComponent(node.getClass().getName());
-            if (clazz.endsWith("Statement") && !clazz.equals("ExpressionStatement")) {
+            // TypeDeclarationStatements (local classes) keep their suffix to differentiate them from the TypeDeclaration they contain
+            if (clazz.endsWith("Statement") && !clazz.equals("ExpressionStatement") && !clazz.equals("TypeDeclarationStatement")) {
                 clazz = clazz.substring(0, clazz.length() - 9); // @TODO remove this and update the css to match
             }
             String lowerClass = Text.toFirstLower(clazz);
@@ -494,10 +504,10 @@ public class AstToDagVisitor extends ASTVisitor {
 
             // these comments may start a new graph, when that happens we need to reset the pdn
             int beforeRootGraphIdx = rootGraphIdx;
-            if (node instanceof TypeDeclaration) {
+            if (node instanceof AbstractTypeDeclaration) { // class, interface, enum or record
                 // comments get assigned to this node
-                processCommentsToTypeOrMethodNode(pdn, lineNumber, dn); 
-            } else if (node instanceof MethodDeclaration) {
+                processCommentsToTypeOrMethodNode(pdn, lineNumber, dn);
+            } else if (node instanceof MethodDeclaration || node instanceof Initializer) {
                 // comments get assigned to this node
                 processCommentsToTypeOrMethodNode(pdn, lineNumber, dn);
             } else {

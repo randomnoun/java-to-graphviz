@@ -1,0 +1,84 @@
+digraph G_25 {
+  node [
+    shape = rect;
+    fontname = "Handlee";
+  ]
+  edge [
+    fontname = "Handlee";
+  ]
+  bgcolor = transparent;
+  fontname = "Handlee";
+  compound = true;
+  s_278 [
+    class = "switch";
+    label = "Switch";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_279 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_279_6 [
+    class = "methodInvocation";
+    label = "isEmpty()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_279_10 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_280 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_280_6 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_281_2 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_283_2 [
+    class = "methodInvocation";
+    label = "after()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_279_6 -> case_279;
+  s_279_10 -> s_283_2;
+  s_280_6 -> s_283_2;
+  s_281_2 -> s_283_2;
+  s_278 -> s_283_2;
+  s_278 -> s_279_6 [
+    label="when";
+  ];
+  case_279 -> s_279_10 [
+    label="Y";
+  ];
+  case_279 -> case_280 [
+    label="N";
+  ];
+  case_280 -> s_280_6 [
+    label="Y";
+  ];
+  case_280 -> s_281_2 [
+    label="N";
+  ];
+
+}
+

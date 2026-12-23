@@ -1,0 +1,136 @@
+digraph G {
+  node [
+    shape = rect;
+    fontname = "Handlee";
+  ]
+  edge [
+    fontname = "Handlee";
+  ]
+  bgcolor = transparent;
+  fontname = "Handlee";
+  compound = true;
+  c_15 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  if_19 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  c_39 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  if_42 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  c_51 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  if_53 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  if_57 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  c_65 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  for_67 [
+    class = "for";
+    label = "for";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  c_51 -> if_53;
+  if_57 -> if_53 [
+    label="for";
+    style = dashed;
+  ];
+  c_65 -> for_67;
+  c_39 -> if_42;
+  if_53 -> if_53 [
+    label="Y";
+    color = red;
+    style = dashed;
+  ];
+  if_19 -> if_19 [
+    label="for";
+    style = dashed;
+  ];
+  c_15 -> if_19;
+  if_42 -> if_42 [
+    label="N";
+    style = dashed;
+  ];
+  for_67 -> for_67 [
+    label="Y";
+    style = dashed;
+  ];
+  if_53 -> if_57 [
+    label="N";
+  ];
+
+  subgraph cluster_m_14 {
+    label="method testForeverYoung";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_15; if_19;
+  }
+  subgraph cluster_m_27 {
+    label="method testDoYouReallyWantToLiveForever";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+   
+  }
+  subgraph cluster_m_38 {
+    label="method testAnotherYearOlder";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_39; if_42;
+  }
+  subgraph cluster_m_50 {
+    label="method testHeavenCanWait";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_51; if_53; if_57;
+  }
+  subgraph cluster_m_64 {
+    label="method testNotQuiteForever";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_65; for_67;
+  }
+}
+

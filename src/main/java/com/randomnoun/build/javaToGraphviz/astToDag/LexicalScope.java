@@ -36,6 +36,10 @@ public class LexicalScope {
     // these are always forward edges
     List<ExitEdge> throwEdges;
 
+    // a collection of edges from 'yield' statements within a switch expression
+    // these are always forward edges. This is null outside of switch expressions.
+    List<ExitEdge> yieldEdges;
+
     // break/continue targets
     Map<String, LexicalScope> labeledScopes;
     
@@ -47,6 +51,7 @@ public class LexicalScope {
         continueForward = false;        
         returnEdges = new ArrayList<ExitEdge>();
         throwEdges = new ArrayList<ExitEdge>();
+        yieldEdges = null;
         
         // I'm assuming the same label name can never be nested within a method
         // suppose it could if you had anonymous classes in this thing. yeesh. anonymous classes.
@@ -60,9 +65,10 @@ public class LexicalScope {
         LexicalScope next = new LexicalScope();
         next.breakEdges = new ArrayList<ExitEdge>();
         next.continueNode = null;
-        continueForward = false;
+        next.continueForward = false;
         next.returnEdges = new ArrayList<ExitEdge>();
         next.throwEdges = new ArrayList<ExitEdge>();
+        next.yieldEdges = null; // a yield can't cross a lambda boundary
         next.labeledScopes = new HashMap<String, LexicalScope>();
         return next;
     }
@@ -77,6 +83,7 @@ public class LexicalScope {
         next.continueForward = false;
         next.returnEdges = this.returnEdges;
         next.throwEdges = this.throwEdges;
+        next.yieldEdges = this.yieldEdges;
         next.labeledScopes = this.labeledScopes;
         
         // if this DagNode is labelled, add this scope to the labeledScopes map
@@ -98,6 +105,7 @@ public class LexicalScope {
         next.continueEdges = new ArrayList<>();
         next.returnEdges = this.returnEdges;
         next.throwEdges = this.throwEdges;
+        next.yieldEdges = this.yieldEdges;
         next.labeledScopes = this.labeledScopes;
         
         // if this DagNode is labelled, add this scope to the labeledScopes map
@@ -120,10 +128,38 @@ public class LexicalScope {
         next.continueEdges = this.continueEdges;
         next.returnEdges = this.returnEdges;
         next.throwEdges = this.throwEdges;
+        next.yieldEdges = this.yieldEdges;
         next.labeledScopes = this.labeledScopes;
         return next;
     }
     
+    // scope that bounds a labelled statement that isn't a loop or a switch case e.g. a labelled block.
+    // Only 'break label' statements are directed to this scope (they can't be 'continue'd to); 
+    // everything else in the labelled statement continues to be handled by the enclosing scopes.
+    // The returned scope is registered under the label, and its breakEdges are the edges that leave 
+    // the labelled statement early.
+    public LexicalScope newLabeledScope(String label) {
+        LexicalScope next = newBreakScope();
+        labeledScopes.put(label, next);
+        return next;
+    }
+
+    // scope that bounds the body of a switch expression
+    // 'yield' statements are collected in this scope's yieldEdges, and are the way out of the switch expression
+    // (along with the exit edges of any rule-style cases). Break, continue and return can't leave 
+    // a switch expression, but exceptions can.
+    public LexicalScope newSwitchExpressionScope() {
+        LexicalScope next = new LexicalScope();
+        next.breakEdges = new ArrayList<>();
+        next.continueNode = null;
+        next.continueForward = false;
+        next.returnEdges = new ArrayList<>();
+        next.throwEdges = this.throwEdges;
+        next.yieldEdges = new ArrayList<>();
+        next.labeledScopes = new HashMap<String, LexicalScope>();
+        return next;
+    }
+
     // scope that bounds statements that can throw
     // return edges are also captured here so they can get routed into the finally
     public LexicalScope newThrowScope() {
@@ -134,6 +170,7 @@ public class LexicalScope {
         next.continueEdges = this.continueEdges;
         next.returnEdges = new ArrayList<>();
         next.throwEdges = new ArrayList<>();
+        next.yieldEdges = this.yieldEdges;
         next.labeledScopes = this.labeledScopes;
         return next;
     }

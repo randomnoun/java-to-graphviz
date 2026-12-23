@@ -1,0 +1,53 @@
+digraph G_21 {
+  node [
+    shape = rect;
+    fontname = "Handlee";
+  ]
+  edge [
+    fontname = "Handlee";
+  ]
+  bgcolor = transparent;
+  fontname = "Handlee";
+  compound = true;
+  s_241_2 [
+    class = "methodInvocation";
+    label = "before()";
+    fillcolor = white;
+    style = filled;
+  ];
+  assert_242 [
+    class = "assert";
+    label = " Assert";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_242 [
+    class = "simpleName";
+    label = "condition";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_242_2 [
+    class = "stringLiteral literal";
+    label = "\"condition failed\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_243_2 [
+    class = "methodInvocation";
+    label = "after()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_241_2 -> s_242;
+  s_242 -> assert_242;
+  assert_242 -> s_242_2 [
+    label="N";
+  ];
+  assert_242 -> s_243_2 [
+    label="Y";
+  ];
+
+}
+

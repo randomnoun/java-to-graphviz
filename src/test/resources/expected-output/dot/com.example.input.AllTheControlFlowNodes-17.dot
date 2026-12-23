@@ -9,40 +9,115 @@ digraph G_18 {
   bgcolor = transparent;
   fontname = "Handlee";
   compound = true;
-  s_212 [
-    class = "expressionStatement";
-    label = "";
+  s_205 [
+    class = "variableDeclaration";
+    label = "VariableDeclaration";
     fillcolor = white;
-    color = transparent;
-    fontcolor = transparent;
-    style = unset;
-  ];
-  s_213 [
-    class = "expressionStatement";
-    label = "order some donuts";
-    fillcolor = white;
-    shape = oval;
-    color = blue;
-    fontcolor = blue;
     style = filled;
   ];
-  s_214 [
-    class = "expressionStatement";
-    label = "";
+  s_205_2 [
+    class = "variableDeclarationFragment";
+    label = "int size";
     fillcolor = white;
-    color = transparent;
-    fontcolor = transparent;
-    style = unset;
+    style = filled;
   ];
-  s_212 -> s_213;
-  s_213 -> s_214;
+  s_205_4 [
+    class = "switchExpression";
+    label = "SwitchExpression";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_205_5 [
+    class = "simpleName";
+    label = "i";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_206 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_206 [
+    class = "numberLiteral literal";
+    label = "0";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_206_2 [
+    class = "numberLiteral literal";
+    label = "1";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_206_3 [
+    class = "implicit yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_206_4 [
+    class = "numberLiteral literal";
+    label = "10";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_208_2 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_209 [
+    class = "yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_209_2 [
+    class = "numberLiteral literal";
+    label = "20";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_212_2 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_212_4 [
+    class = "simpleName";
+    label = "size";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_205 -> s_205_5;
+  s_205_5 -> s_205_4;
+  s_205_4 -> s_206;
+  s_206 -> s_206_2;
+  s_206_2 -> case_206;
+  case_206 -> s_206_4 [
+    label="Y";
+  ];
+  s_206_4 -> s_206_3;
+  s_208_2 -> s_209_2;
+  s_209_2 -> s_209;
+  s_206_3 -> s_205_2 [
+    label="yield";
+    color = red;
+  ];
+  s_209 -> s_205_2 [
+    label="yield";
+    color = red;
+  ];
+  s_212_4 -> s_212_2;
+  case_206 -> s_208_2 [
+    label="N";
+  ];
+  s_205_2 -> s_212_4;
 
-  subgraph cluster_m_211 {
-    label="method example2";
-    labeljust = "l";
-    ranksep = 0.5;
-    pencolor = transparent;
-    s_212; s_213; s_214;
-  }
 }
 
