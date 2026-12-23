@@ -1,0 +1,377 @@
+digraph G {
+  node [
+    shape = rect;
+    fontname = "Handlee";
+  ]
+  edge [
+    fontname = "Handlee";
+  ]
+  bgcolor = transparent;
+  fontname = "Handlee";
+  compound = true;
+  c_18 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_19 [
+    class = "switch";
+    label = "Switch";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_20 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_21 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  if_23 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_28 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  c_36 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_37 [
+    class = "switch";
+    label = "Switch";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_38 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  c_46 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_48 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_49 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  c_60 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_62 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_64 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  c_73 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_75 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  for_77 [
+    class = "enhancedFor";
+    label = " iterable\nfor";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  if_78 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  c_89 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_91 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_92 [
+    class = "switch";
+    label = "Switch";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_93 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  c_105 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_106 [
+    class = "centralSwitch switch";
+    label = "Switch";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_117 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_118_5 [
+    class = "centralSwitch switchExpression";
+    label = "SwitchExpression";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_32 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_42 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_56 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_69 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_85 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_100 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_18 -> s_19;
+  c_36 -> s_37;
+  c_105 -> s_106;
+  c_117 -> s_118_5;
+  s_37 -> case_38;
+  c_60 -> case_62;
+  c_73 -> case_75;
+  c_89 -> case_91;
+  s_19 -> case_20;
+  c_46 -> case_48;
+  case_62 -> case_64 [
+    label="N";
+  ];
+  case_20 -> case_21 [
+    label="N";
+  ];
+  s_19 -> m_32;
+  s_37 -> m_42;
+  case_91 -> s_92 [
+    label="Y";
+  ];
+  case_48 -> case_49 [
+    label="N";
+  ];
+  case_62 -> m_69 [
+    label="Y";
+    color = red;
+  ];
+  case_75 -> m_85 [
+    label="Y";
+    color = red;
+  ];
+  case_21 -> case_28 [
+    label="N";
+  ];
+  case_38 -> m_42 [
+    label="Y";
+  ];
+  if_78 -> for_77 [
+    label="for";
+    style = dashed;
+  ];
+  case_75 -> for_77 [
+    label="N";
+  ];
+  s_92 -> case_93;
+  case_91 -> m_100 [
+    label="N";
+    color = red;
+  ];
+  case_20 -> m_32 [
+    label="Y";
+  ];
+  s_92 -> m_100 [
+    label="yield";
+    color = red;
+  ];
+  case_48 -> m_56 [
+    label="Y";
+    color = red;
+  ];
+  case_64 -> m_69 [
+    label="fallthrough";
+    color = red;
+  ];
+  case_28 -> m_32 [
+    label="Y";
+    color = maroon;
+  ];
+  for_77 -> m_85 [
+    label="end";
+    color = red;
+  ];
+  for_77 -> if_78 [
+    label="next";
+  ];
+  case_93 -> m_100 [
+    label="Y";
+    color = red;
+  ];
+  case_49 -> m_56 [
+    label="N";
+    color = maroon;
+  ];
+  case_21 -> if_23 [
+    label="Y";
+  ];
+  if_78 -> m_85 [
+    label="Y";
+    color = red;
+  ];
+  if_23 -> m_32 [
+    label="Y";
+    color = red;
+  ];
+
+  subgraph cluster_m_17 {
+    label="method testArrowStatement";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_18; s_19; case_20; case_21; if_23; case_28; m_32;
+  }
+  subgraph cluster_m_35 {
+    label="method testArrowStatementNoDefault";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_36; s_37; case_38; m_42;
+  }
+  subgraph cluster_m_45 {
+    label="method testArrowExpression";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_46; case_48; case_49; m_56;
+  }
+  subgraph cluster_m_59 {
+    label="method testYieldExpression";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_60; case_62; case_64; m_69;
+  }
+  subgraph cluster_m_72 {
+    label="method testYieldFromLoop";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_73; case_75; for_77; if_78; m_85;
+  }
+  subgraph cluster_m_88 {
+    label="method testNestedSwitch";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_89; case_91; s_92; case_93; m_100;
+  }
+  subgraph cluster_m_104 {
+    label="method testCentralArrowStatement";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_105; s_106;
+  }
+  subgraph cluster_m_116 {
+    label="method testCentralArrowExpression";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_117; s_118_5;
+  }
+}
+

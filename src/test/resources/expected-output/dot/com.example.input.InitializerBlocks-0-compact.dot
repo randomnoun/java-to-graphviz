@@ -1,0 +1,56 @@
+digraph G {
+  node [
+    shape = rect;
+    fontname = "Handlee";
+  ]
+  edge [
+    fontname = "Handlee";
+  ]
+  bgcolor = transparent;
+  fontname = "Handlee";
+  compound = true;
+  c_18 [
+    class = "comment";
+    label = "start of static initializer";
+    fillcolor = white;
+    style = filled;
+  ];
+  if_21 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  c_18 -> if_21;
+
+  subgraph cluster_init_17 {
+    label="static initializer";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_18; if_21;
+  }
+  subgraph cluster_init_26 {
+    label="instance initializer";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+   
+  }
+  subgraph cluster_m_32 {
+    label="method InitializerBlocks";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+   
+  }
+  subgraph cluster_m_37 {
+    label="method testMethod";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+   
+  }
+}
+

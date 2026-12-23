@@ -1,0 +1,158 @@
+digraph G {
+  node [
+    shape = rect;
+    fontname = "Handlee";
+  ]
+  edge [
+    fontname = "Handlee";
+  ]
+  bgcolor = transparent;
+  fontname = "Handlee";
+  compound = true;
+  c_17 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_18 [
+    class = "switch";
+    label = "Switch";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_19 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  c_27 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  for_28 [
+    class = "enhancedFor";
+    label = " iterable\nfor";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  if_29 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  c_39 [
+    class = "comment";
+    label = "start of compact constructor";
+    fillcolor = white;
+    style = filled;
+  ];
+  if_40 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  m_24 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_34 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_18 -> m_24;
+  c_17 -> s_18;
+  if_29 -> for_28 [
+    label="for";
+    style = dashed;
+  ];
+  c_27 -> for_28;
+  s_18 -> case_19;
+  c_39 -> if_40;
+  for_28 -> m_34 [
+    label="end";
+    color = blue;
+  ];
+  case_19 -> m_24 [
+    label="Y";
+    color = blue;
+  ];
+  for_28 -> if_29 [
+    label="next";
+  ];
+  if_29 -> m_34 [
+    label="Y";
+    color = blue;
+  ];
+
+  subgraph cluster_m_16 {
+    label="method isLonely";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_17; s_18; case_19; m_24;
+  }
+  subgraph cluster_m_26 {
+    label="method fromName";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_27; for_28; if_29; m_34;
+  }
+  subgraph cluster_m_38 {
+    label="method WindmillsOfYourMind";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    c_39; if_40;
+  }
+  subgraph cluster_m_45 {
+    label="method spin";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+   
+  }
+  subgraph cluster_m_55 {
+    label="method lookBothWays";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+   
+  }
+  subgraph cluster_m_57 {
+    label="method describe";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+   
+  }
+  subgraph cluster_m_64 {
+    label="method run";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+   
+  }
+  subgraph cluster_m_66 {
+    label="method runTwice";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+   
+  }
+}
+

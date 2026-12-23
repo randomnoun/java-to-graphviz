@@ -1,0 +1,397 @@
+digraph G {
+  node [
+    shape = rect;
+    fontname = "Handlee";
+  ]
+  edge [
+    fontname = "Handlee";
+  ]
+  bgcolor = transparent;
+  fontname = "Handlee";
+  compound = true;
+  s_17 [
+    class = "initializer";
+    label = "Initializer";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_17_2 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_18 [
+    class = "comment";
+    label = "start of static initializer";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_19 [
+    class = "expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_19_2 [
+    class = "methodInvocation";
+    label = "put()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_19_3 [
+    class = "simpleName";
+    label = "NAMES";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_19_5 [
+    class = "stringLiteral literal";
+    label = "\"a\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_19_6 [
+    class = "stringLiteral literal";
+    label = "\"alpha\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_20 [
+    class = "expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_20_2 [
+    class = "methodInvocation";
+    label = "put()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_20_3 [
+    class = "simpleName";
+    label = "NAMES";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_20_5 [
+    class = "stringLiteral literal";
+    label = "\"b\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_20_6 [
+    class = "stringLiteral literal";
+    label = "\"beta\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  if_21 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_21 [
+    class = "methodInvocation";
+    label = "isEmpty()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_21_2 [
+    class = "simpleName";
+    label = "NAMES";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_21_4 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_22 [
+    class = "throw";
+    label = "Throw";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_22_2 [
+    class = "classInstanceCreation";
+    label = "new IllegalStateException()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_22_4 [
+    class = "stringLiteral literal";
+    label = "\"no names\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_26 [
+    class = "initializer";
+    label = "Initializer";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_26_2 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_27 [
+    class = "comment";
+    label = "start of instance initializer";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_28 [
+    class = "expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_28_2 [
+    class = "assignment";
+    label = "=";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_28_3 [
+    class = "simpleName";
+    label = "instanceCount";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_28_4 [
+    class = "numberLiteral literal";
+    label = "1";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_29 [
+    class = "expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_29_2 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_29_3 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_29_7 [
+    class = "stringLiteral literal";
+    label = "\"constructing\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_32 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_32_3 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_33 [
+    class = "comment";
+    label = "start of constructor";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_34 [
+    class = "expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_34_2 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_34_3 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_34_7 [
+    class = "stringLiteral literal";
+    label = "\"constructor\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_37 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_37_3 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_38 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_39 [
+    class = "expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_39_2 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_39_3 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_39_7 [
+    class = "methodInvocation";
+    label = "size()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_39_8 [
+    class = "simpleName";
+    label = "NAMES";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_24 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_30 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_35 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_40 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_17 -> s_17_2;
+  s_17_2 -> c_18;
+  c_18 -> s_19;
+  s_19 -> s_19_3;
+  s_19_3 -> s_19_5;
+  s_19_5 -> s_19_6;
+  s_19_6 -> s_19_2;
+  s_19_2 -> s_20;
+  s_20 -> s_20_3;
+  s_20_3 -> s_20_5;
+  s_20_5 -> s_20_6;
+  s_20_6 -> s_20_2;
+  s_20_2 -> s_21_2;
+  s_21_2 -> s_21;
+  s_21 -> if_21;
+  if_21 -> s_21_4 [
+    label="Y";
+  ];
+  s_21_4 -> s_22_4;
+  s_22_4 -> s_22_2;
+  s_22_2 -> s_22;
+  s_22 -> m_24 [
+    color = maroon;
+    xlabel = "throw";
+  ];
+  if_21 -> m_24 [
+    label="N";
+  ];
+  s_26 -> s_26_2;
+  s_26_2 -> c_27;
+  c_27 -> s_28;
+  s_28 -> s_28_4;
+  s_28_4 -> s_28_3;
+  s_28_3 -> s_28_2;
+  s_28_2 -> s_29;
+  s_29 -> s_29_3;
+  s_29_3 -> s_29_7;
+  s_29_7 -> s_29_2;
+  s_29_2 -> m_30;
+  s_32 -> s_32_3;
+  s_32_3 -> c_33;
+  c_33 -> s_34;
+  s_34 -> s_34_3;
+  s_34_3 -> s_34_7;
+  s_34_7 -> s_34_2;
+  s_34_2 -> m_35;
+  s_37 -> s_37_3;
+  s_37_3 -> c_38;
+  c_38 -> s_39;
+  s_39 -> s_39_3;
+  s_39_3 -> s_39_8;
+  s_39_8 -> s_39_7;
+  s_39_7 -> s_39_2;
+  s_39_2 -> m_40;
+
+  subgraph cluster_init_17 {
+    label="static initializer";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_17; s_17_2; c_18; s_19; s_19_2; s_19_3; s_19_5; s_19_6; s_20; s_20_2; s_20_3; s_20_5; s_20_6; if_21; s_21; s_21_2; s_21_4; s_22; s_22_2; s_22_4; m_24;
+  }
+  subgraph cluster_init_26 {
+    label="instance initializer";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_26; s_26_2; c_27; s_28; s_28_2; s_28_3; s_28_4; s_29; s_29_2; s_29_3; s_29_7; m_30;
+  }
+  subgraph cluster_m_32 {
+    label="method InitializerBlocks";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_32; s_32_3; c_33; s_34; s_34_2; s_34_3; s_34_7; m_35;
+  }
+  subgraph cluster_m_37 {
+    label="method testMethod";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_37; s_37_3; c_38; s_39; s_39_2; s_39_3; s_39_7; s_39_8; m_40;
+  }
+}
+

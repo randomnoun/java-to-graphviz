@@ -119,6 +119,18 @@ digraph G {
     fillcolor = white;
     style = filled;
   ];
+  s_61_2 [
+    class = "classInstanceCreation";
+    label = "new IllegalStateException()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_61_4 [
+    class = "stringLiteral literal";
+    label = "\"fire has not been started\"";
+    fillcolor = white;
+    style = filled;
+  ];
   s_64 [
     class = "variableDeclaration";
     label = "VariableDeclaration";
@@ -893,7 +905,9 @@ digraph G {
   if_60 -> s_60_6 [
     label="Y";
   ];
-  s_60_6 -> s_61;
+  s_60_6 -> s_61_4;
+  s_61_4 -> s_61_2;
+  s_61_2 -> s_61;
   if_60 -> s_64 [
     label="N";
   ];
@@ -1225,7 +1239,7 @@ digraph G {
     labeljust = "l";
     ranksep = 0.5;
     pencolor = transparent;
-    s_56; s_56_3; c_57; s_58; s_58_2; s_58_4; s_59; s_59_2; s_59_4; if_60; s_60; s_60_3; s_60_4; s_60_5; s_60_6; s_61; s_64; s_64_3; s_64_5; s_65; s_65_2; case_66; s_66; case_67; s_67; case_68; s_68; case_69; s_69; case_70; s_70; case_71; s_71; case_72; s_72; s_73; s_73_2; s_73_3; s_73_7; case_74; s_74; case_75; s_75; case_76; s_76; case_77; s_77; case_78; s_78; case_79; s_79; case_80; s_80; case_81; s_82; s_82_2; m_84;
+    s_56; s_56_3; c_57; s_58; s_58_2; s_58_4; s_59; s_59_2; s_59_4; if_60; s_60; s_60_3; s_60_4; s_60_5; s_60_6; s_61; s_61_2; s_61_4; s_64; s_64_3; s_64_5; s_65; s_65_2; case_66; s_66; case_67; s_67; case_68; s_68; case_69; s_69; case_70; s_70; case_71; s_71; case_72; s_72; s_73; s_73_2; s_73_3; s_73_7; case_74; s_74; case_75; s_75; case_76; s_76; case_77; s_77; case_78; s_78; case_79; s_79; case_80; s_80; case_81; s_82; s_82_2; m_84;
   }
   subgraph cluster_m_86 {
     label="method testSwitch2";

@@ -49,7 +49,116 @@ digraph G {
     shape = diamond;
     style = filled;
   ];
+  case_35 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_37 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_39 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_41 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_53 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_54 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_55 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_56 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_66 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_67 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_68 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_69 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  case_70 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
   m_29 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_47 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_60 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_74 [
     class = "method end";
     label = "return";
     fillcolor = white;
@@ -61,7 +170,25 @@ digraph G {
   case_14 -> case_17 [
     label="N";
   ];
+  case_35 -> case_37 [
+    label="N";
+  ];
+  case_53 -> case_54 [
+    label="N";
+  ];
+  case_66 -> case_67 [
+    label="N";
+  ];
   case_17 -> case_20 [
+    label="N";
+  ];
+  case_37 -> case_39 [
+    label="N";
+  ];
+  case_54 -> case_55 [
+    label="N";
+  ];
+  case_67 -> case_68 [
     label="N";
   ];
   case_14 -> m_29 [
@@ -71,7 +198,64 @@ digraph G {
   case_20 -> case_23 [
     label="N";
   ];
+  case_39 -> case_41 [
+    label="N";
+  ];
+  case_55 -> case_56 [
+    label="N";
+  ];
+  case_68 -> case_69 [
+    label="N";
+  ];
   case_17 -> m_29 [
+    label="Y";
+    color = red;
+  ];
+  case_35 -> m_47 [
+    label="Y";
+    color = red;
+  ];
+  case_37 -> m_47 [
+    label="Y";
+    color = red;
+  ];
+  case_39 -> m_47 [
+    label="Y";
+    color = red;
+  ];
+  case_53 -> m_60 [
+    label="Y";
+    color = red;
+  ];
+  case_54 -> m_60 [
+    label="Y";
+    color = red;
+  ];
+  case_55 -> m_60 [
+    label="Y";
+    color = red;
+  ];
+  case_66 -> m_74 [
+    label="Y";
+    color = red;
+  ];
+  case_67 -> m_74 [
+    label="Y";
+    color = red;
+  ];
+  case_68 -> m_74 [
+    label="Y";
+    color = red;
+  ];
+  case_41 -> m_47 [
+    label="Y";
+    color = red;
+  ];
+  case_56 -> m_60 [
+    label="Y";
+    color = red;
+  ];
+  case_69 -> m_74 [
     label="Y";
     color = red;
   ];
@@ -79,7 +263,14 @@ digraph G {
     label="Y";
     color = red;
   ];
+  case_69 -> case_70 [
+    label="N";
+  ];
   case_23 -> m_29 [
+    label="Y";
+    color = red;
+  ];
+  case_70 -> m_74 [
     label="Y";
     color = red;
   ];
@@ -96,21 +287,21 @@ digraph G {
     labeljust = "l";
     ranksep = 0.5;
     pencolor = transparent;
-   
+    case_35; case_37; case_39; case_41; m_47;
   }
   subgraph cluster_m_49 {
     label="method testStringExpressionArrow";
     labeljust = "l";
     ranksep = 0.5;
     pencolor = transparent;
-   
+    case_53; case_54; case_55; case_56; m_60;
   }
   subgraph cluster_m_62 {
     label="method testMultipleStringExpressionArrow";
     labeljust = "l";
     ranksep = 0.5;
     pencolor = transparent;
-   
+    case_66; case_67; case_68; case_69; case_70; m_74;
   }
 }
 

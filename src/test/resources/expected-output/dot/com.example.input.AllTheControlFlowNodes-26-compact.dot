@@ -1,0 +1,52 @@
+digraph G_27 {
+  node [
+    shape = rect;
+    fontname = "Handlee";
+  ]
+  edge [
+    fontname = "Handlee";
+  ]
+  bgcolor = transparent;
+  fontname = "Handlee";
+  compound = true;
+  s_304 [
+    class = "expressionStatement";
+    label = "the beginning";
+    fillcolor = grey;
+    style = filled;
+  ];
+  s_305 [
+    class = "expressionStatement something";
+    label = "well hello there";
+    fillcolor = white;
+    color = red;
+    style = filled;
+  ];
+  s_306 [
+    class = "special expressionStatement something";
+    label = "well hello there again";
+    fillcolor = white;
+    color = green;
+    style = filled;
+  ];
+  unique [
+    class = "expressionStatement something";
+    label = "righteo then";
+    fillcolor = white;
+    color = red;
+    shape = hexagon;
+    style = filled;
+  ];
+  s_304 -> s_305;
+  s_305 -> s_306;
+  s_306 -> unique;
+
+  subgraph cluster_m_303 {
+    label="method example3";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_304; s_305; s_306; unique;
+  }
+}
+

@@ -1,0 +1,45 @@
+digraph G_25 {
+  node [
+    shape = rect;
+    fontname = "Handlee";
+  ]
+  edge [
+    fontname = "Handlee";
+  ]
+  bgcolor = transparent;
+  fontname = "Handlee";
+  compound = true;
+  s_285 [
+    class = "expressionStatement";
+    label = "";
+    fillcolor = white;
+    color = transparent;
+    fontcolor = transparent;
+    style = unset;
+  ];
+  s_286 [
+    class = "expressionStatement";
+    label = "order some donuts";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_287 [
+    class = "expressionStatement";
+    label = "";
+    fillcolor = white;
+    color = transparent;
+    fontcolor = transparent;
+    style = unset;
+  ];
+  s_285 -> s_286;
+  s_286 -> s_287;
+
+  subgraph cluster_m_284 {
+    label="method example";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_285; s_286; s_287;
+  }
+}
+

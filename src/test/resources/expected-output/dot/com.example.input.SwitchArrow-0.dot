@@ -1,0 +1,1864 @@
+digraph G {
+  node [
+    shape = rect;
+    fontname = "Handlee";
+  ]
+  edge [
+    fontname = "Handlee";
+  ]
+  bgcolor = transparent;
+  fontname = "Handlee";
+  compound = true;
+  s_17 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_17_5 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_18 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_19 [
+    class = "switch";
+    label = "Switch";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_19_2 [
+    class = "simpleName";
+    label = "i";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_20 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_20 [
+    class = "numberLiteral literal";
+    label = "1";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_20_2 [
+    class = "numberLiteral literal";
+    label = "2";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_20_3 [
+    class = "yield expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_20_4 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_20_5 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_20_9 [
+    class = "stringLiteral literal";
+    label = "\"one or two\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_21 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_21 [
+    class = "numberLiteral literal";
+    label = "3";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_21_2 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_22 [
+    class = "expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_22_2 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_22_3 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_22_7 [
+    class = "stringLiteral literal";
+    label = "\"three\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  if_23 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_23 [
+    class = "infixExpression";
+    label = ">";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_23_2 [
+    class = "simpleName";
+    label = "i";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_23_3 [
+    class = "numberLiteral literal";
+    label = "2";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_23_4 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_24 [
+    class = "break";
+    label = "Break";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_26 [
+    class = "expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_26_2 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_26_3 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_26_7 [
+    class = "stringLiteral literal";
+    label = "\"not three\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_28 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_28 [
+    class = "numberLiteral literal";
+    label = "4";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_28_2 [
+    class = "throw";
+    label = "Throw";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_28_3 [
+    class = "classInstanceCreation";
+    label = "new IllegalArgumentException()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_28_5 [
+    class = "stringLiteral literal";
+    label = "\"four\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_29 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_29 [
+    class = "yield expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_29_2 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_29_3 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_29_7 [
+    class = "stringLiteral literal";
+    label = "\"other\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_31 [
+    class = "expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_31_2 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_31_3 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_31_7 [
+    class = "stringLiteral literal";
+    label = "\"after\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_35 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_35_6 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_36 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_37 [
+    class = "switch";
+    label = "Switch";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_37_2 [
+    class = "simpleName";
+    label = "c";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_38 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_38 [
+    class = "simpleName";
+    label = "RED";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_38_2 [
+    class = "yield expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_38_3 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_38_4 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_38_8 [
+    class = "stringLiteral literal";
+    label = "\"red\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_39 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_39 [
+    class = "simpleName";
+    label = "GREEN";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_39_2 [
+    class = "simpleName";
+    label = "BLUE";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_39_3 [
+    class = "yield expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_39_4 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_39_5 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_39_9 [
+    class = "stringLiteral literal";
+    label = "\"green or blue\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_41 [
+    class = "expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_41_2 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_41_3 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_41_7 [
+    class = "stringLiteral literal";
+    label = "\"after\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_45 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_45_5 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_46 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_47 [
+    class = "variableDeclaration";
+    label = "VariableDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_47_2 [
+    class = "variableDeclarationFragment";
+    label = "int result";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_47_4 [
+    class = "switchExpression";
+    label = "SwitchExpression";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_47_5 [
+    class = "simpleName";
+    label = "i";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_48 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_48 [
+    class = "numberLiteral literal";
+    label = "1";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_48_2 [
+    class = "numberLiteral literal";
+    label = "2";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_48_3 [
+    class = "implicit yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_48_4 [
+    class = "numberLiteral literal";
+    label = "10";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_49 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_49 [
+    class = "numberLiteral literal";
+    label = "3";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_49_2 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_50 [
+    class = "variableDeclaration";
+    label = "VariableDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_50_2 [
+    class = "variableDeclarationFragment";
+    label = "int j";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_50_4 [
+    class = "infixExpression";
+    label = "*";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_50_5 [
+    class = "simpleName";
+    label = "i";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_50_6 [
+    class = "numberLiteral literal";
+    label = "2";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_51 [
+    class = "yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_51_2 [
+    class = "simpleName";
+    label = "j";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_53 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_53 [
+    class = "throw";
+    label = "Throw";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_53_2 [
+    class = "classInstanceCreation";
+    label = "new IllegalStateException()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_53_4 [
+    class = "infixExpression";
+    label = "+";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_53_5 [
+    class = "stringLiteral literal";
+    label = "\"unexpected \"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_53_6 [
+    class = "simpleName";
+    label = "i";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_55 [
+    class = "return";
+    label = "Return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_55_2 [
+    class = "simpleName";
+    label = "result";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_59 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_59_7 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_60 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_61 [
+    class = "return";
+    label = "Return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_61_2 [
+    class = "switchExpression";
+    label = "SwitchExpression";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_61_3 [
+    class = "simpleName";
+    label = "c";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_62 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_62 [
+    class = "simpleName";
+    label = "RED";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_63 [
+    class = "yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_63_2 [
+    class = "stringLiteral literal";
+    label = "\"r\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_64 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_64 [
+    class = "simpleName";
+    label = "GREEN";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_65 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_65 [
+    class = "simpleName";
+    label = "BLUE";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_66 [
+    class = "variableDeclaration";
+    label = "VariableDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_66_3 [
+    class = "variableDeclarationFragment";
+    label = "String s";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_66_5 [
+    class = "stringLiteral literal";
+    label = "\"gb\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_67 [
+    class = "yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_67_2 [
+    class = "simpleName";
+    label = "s";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_72 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_72_7 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_73 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_74 [
+    class = "return";
+    label = "Return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_74_2 [
+    class = "switchExpression";
+    label = "SwitchExpression";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_74_3 [
+    class = "simpleName";
+    label = "target";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_75 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_75 [
+    class = "numberLiteral literal";
+    label = "0";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_75_2 [
+    class = "implicit yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_75_3 [
+    class = "numberLiteral literal";
+    label = "0";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_76 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_76 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  for_77 [
+    class = "enhancedFor";
+    label = " iterable\nfor";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_77 [
+    class = "initialiser singleVariableDeclaration";
+    label = "int v";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_77_3 [
+    class = "expression simpleName";
+    label = "values";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_77_4 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  if_78 [
+    class = "if";
+    label = " If";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_78 [
+    class = "infixExpression";
+    label = "==";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_78_2 [
+    class = "simpleName";
+    label = "v";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_78_3 [
+    class = "simpleName";
+    label = "target";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_78_4 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_79 [
+    class = "yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_79_2 [
+    class = "simpleName";
+    label = "v";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_82 [
+    class = "yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_82_2 [
+    class = "prefixExpression";
+    label = "prefixOp -";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_82_3 [
+    class = "numberLiteral literal";
+    label = "1";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_88 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_88_7 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_89 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_90 [
+    class = "return";
+    label = "Return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_90_2 [
+    class = "switchExpression";
+    label = "SwitchExpression";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_90_3 [
+    class = "simpleName";
+    label = "a";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_91 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_91 [
+    class = "numberLiteral literal";
+    label = "1";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_91_2 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_92 [
+    class = "switch";
+    label = "Switch";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_92_2 [
+    class = "simpleName";
+    label = "b";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_93 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_93 [
+    class = "numberLiteral literal";
+    label = "1";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_93_2 [
+    class = "yield expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_93_3 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_93_4 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_93_8 [
+    class = "stringLiteral literal";
+    label = "\"a1b1\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_94 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_94 [
+    class = "yield expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_94_2 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_94_3 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_94_7 [
+    class = "stringLiteral literal";
+    label = "\"a1\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_96 [
+    class = "yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_96_2 [
+    class = "numberLiteral literal";
+    label = "1";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_98 [
+    class = "switchCase";
+    label = " case ?";
+    fillcolor = white;
+    shape = diamond;
+    style = filled;
+  ];
+  s_98 [
+    class = "implicit yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_98_2 [
+    class = "numberLiteral literal";
+    label = "0";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_104 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_104_5 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_105 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_106 [
+    class = "centralSwitch switch";
+    label = "Switch";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_106_2 [
+    class = "simpleName";
+    label = "i";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_107 [
+    class = "switchCase centralSwitch";
+    label = "SwitchCase";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_107_2 [
+    class = "numberLiteral literal";
+    label = "1";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_107_3 [
+    class = "numberLiteral literal";
+    label = "2";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_107_4 [
+    class = "yield expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_107_5 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_107_6 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_107_10 [
+    class = "stringLiteral literal";
+    label = "\"one or two\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_108 [
+    class = "switchCase centralSwitch";
+    label = "SwitchCase";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_108_2 [
+    class = "numberLiteral literal";
+    label = "3";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_108_3 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_109 [
+    class = "expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_109_2 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_109_3 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_109_7 [
+    class = "stringLiteral literal";
+    label = "\"three\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_111 [
+    class = "switchCase centralSwitch";
+    label = "SwitchCase";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_111_2 [
+    class = "yield expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_111_3 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_111_4 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_111_8 [
+    class = "stringLiteral literal";
+    label = "\"other\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_113 [
+    class = "expressionStatement";
+    label = "ExpressionStatement";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_113_2 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_113_3 [
+    class = "qualifiedName";
+    label = "System.out";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_113_7 [
+    class = "stringLiteral literal";
+    label = "\"after\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_116 [
+    class = "methodDeclaration";
+    label = "MethodDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_116_6 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  c_117 [
+    class = "comment";
+    label = "start of method";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_118 [
+    class = "variableDeclaration";
+    label = "VariableDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_118_3 [
+    class = "variableDeclarationFragment";
+    label = "String s";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_118_5 [
+    class = "centralSwitch switchExpression";
+    label = "SwitchExpression";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_118_6 [
+    class = "simpleName";
+    label = "i";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_119 [
+    class = "switchCase centralSwitch";
+    label = "SwitchCase";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_119_2 [
+    class = "numberLiteral literal";
+    label = "1";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_119_3 [
+    class = "numberLiteral literal";
+    label = "2";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_119_4 [
+    class = "implicit yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_119_5 [
+    class = "stringLiteral literal";
+    label = "\"one or two\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_120 [
+    class = "switchCase centralSwitch";
+    label = "SwitchCase";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_120_2 [
+    class = "numberLiteral literal";
+    label = "3";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_120_3 [
+    class = "block";
+    label = "Block";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_121 [
+    class = "variableDeclaration";
+    label = "VariableDeclaration";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_121_3 [
+    class = "variableDeclarationFragment";
+    label = "String t";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_121_5 [
+    class = "infixExpression";
+    label = "+";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_121_6 [
+    class = "stringLiteral literal";
+    label = "\"th\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_121_7 [
+    class = "stringLiteral literal";
+    label = "\"ree\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_122 [
+    class = "yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_122_2 [
+    class = "simpleName";
+    label = "t";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_124 [
+    class = "switchCase centralSwitch";
+    label = "SwitchCase";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_124_2 [
+    class = "implicit yield";
+    label = "Yield";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_124_3 [
+    class = "stringLiteral literal";
+    label = "\"other\"";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_126 [
+    class = "return";
+    label = "Return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_126_2 [
+    class = "simpleName";
+    label = "s";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_32 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_42 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_56 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_69 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_85 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_100 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_114 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  m_127 [
+    class = "method end";
+    label = "return";
+    fillcolor = white;
+    style = filled;
+  ];
+  s_17 -> s_17_5;
+  s_17_5 -> c_18;
+  c_18 -> s_19_2;
+  s_19_2 -> s_19;
+  s_19 -> s_20;
+  s_20 -> s_20_2;
+  s_20_2 -> case_20;
+  case_20 -> s_20_3 [
+    label="Y";
+  ];
+  s_20_3 -> s_20_5;
+  s_20_5 -> s_20_9;
+  s_20_9 -> s_20_4;
+  case_20 -> s_21 [
+    label="N";
+  ];
+  s_21 -> case_21;
+  case_21 -> s_21_2 [
+    label="Y";
+  ];
+  s_21_2 -> s_22;
+  s_22 -> s_22_3;
+  s_22_3 -> s_22_7;
+  s_22_7 -> s_22_2;
+  s_22_2 -> s_23_2;
+  s_23_2 -> s_23_3;
+  s_23_3 -> s_23;
+  s_23 -> if_23;
+  if_23 -> s_23_4 [
+    label="Y";
+  ];
+  s_23_4 -> s_24;
+  if_23 -> s_26 [
+    label="N";
+  ];
+  s_26 -> s_26_3;
+  s_26_3 -> s_26_7;
+  s_26_7 -> s_26_2;
+  case_21 -> s_28 [
+    label="N";
+  ];
+  s_28 -> case_28;
+  case_28 -> s_28_5 [
+    label="Y";
+  ];
+  s_28_5 -> s_28_3;
+  s_28_3 -> s_28_2;
+  case_28 -> case_29 [
+    label="N";
+  ];
+  case_29 -> s_29 [
+    label="Y";
+  ];
+  s_29 -> s_29_3;
+  s_29_3 -> s_29_7;
+  s_29_7 -> s_29_2;
+  s_20_4 -> s_31;
+  s_26_2 -> s_31;
+  s_24 -> s_31 [
+    label="break";
+    color = red;
+  ];
+  s_29_2 -> s_31;
+  s_19 -> s_31;
+  s_31 -> s_31_3;
+  s_31_3 -> s_31_7;
+  s_31_7 -> s_31_2;
+  s_28_2 -> m_32 [
+    color = maroon;
+    xlabel = "throw";
+  ];
+  s_31_2 -> m_32;
+  s_35 -> s_35_6;
+  s_35_6 -> c_36;
+  c_36 -> s_37_2;
+  s_37_2 -> s_37;
+  s_37 -> s_38;
+  s_38 -> case_38;
+  case_38 -> s_38_2 [
+    label="Y";
+  ];
+  s_38_2 -> s_38_4;
+  s_38_4 -> s_38_8;
+  s_38_8 -> s_38_3;
+  case_38 -> s_39 [
+    label="N";
+  ];
+  s_39 -> s_39_2;
+  s_39_2 -> case_39;
+  case_39 -> s_39_3 [
+    label="Y";
+  ];
+  s_39_3 -> s_39_5;
+  s_39_5 -> s_39_9;
+  s_39_9 -> s_39_4;
+  s_38_3 -> s_41;
+  s_39_4 -> s_41;
+  s_37 -> s_41;
+  s_41 -> s_41_3;
+  s_41_3 -> s_41_7;
+  s_41_7 -> s_41_2;
+  s_41_2 -> m_42;
+  s_45 -> s_45_5;
+  s_45_5 -> c_46;
+  c_46 -> s_47;
+  s_47 -> s_47_5;
+  s_47_5 -> s_47_4;
+  s_47_4 -> s_48;
+  s_48 -> s_48_2;
+  s_48_2 -> case_48;
+  case_48 -> s_48_4 [
+    label="Y";
+  ];
+  s_48_4 -> s_48_3;
+  case_48 -> s_49 [
+    label="N";
+  ];
+  s_49 -> case_49;
+  case_49 -> s_49_2 [
+    label="Y";
+  ];
+  s_49_2 -> s_50;
+  s_50 -> s_50_5;
+  s_50_5 -> s_50_6;
+  s_50_6 -> s_50_4;
+  s_50_4 -> s_50_2;
+  s_50_2 -> s_51_2;
+  s_51_2 -> s_51;
+  case_49 -> case_53 [
+    label="N";
+  ];
+  case_53 -> s_53_5 [
+    label="Y";
+  ];
+  s_53_5 -> s_53_6;
+  s_53_6 -> s_53_4;
+  s_53_4 -> s_53_2;
+  s_53_2 -> s_53;
+  s_48_3 -> s_47_2 [
+    label="yield";
+    color = red;
+  ];
+  s_51 -> s_47_2 [
+    label="yield";
+    color = red;
+  ];
+  s_47_2 -> s_55_2;
+  s_55_2 -> s_55;
+  s_55 -> m_56 [
+    label="return";
+    color = blue;
+  ];
+  s_53 -> m_56 [
+    color = maroon;
+    xlabel = "throw";
+  ];
+  s_59 -> s_59_7;
+  s_59_7 -> c_60;
+  c_60 -> s_61_3;
+  s_61_3 -> s_61_2;
+  s_61_2 -> s_62;
+  s_62 -> case_62;
+  case_62 -> s_63_2 [
+    label="Y";
+  ];
+  s_63_2 -> s_63;
+  case_62 -> s_64 [
+    label="N";
+  ];
+  s_64 -> case_64;
+  case_64 -> s_65 [
+    label="N";
+  ];
+  s_65 -> case_65;
+  case_64 -> s_66 [
+    label="fallthrough";
+    color = red;
+  ];
+  case_65 -> s_66 [
+    label="Y";
+  ];
+  s_66 -> s_66_5;
+  s_66_5 -> s_66_3;
+  s_66_3 -> s_67_2;
+  s_67_2 -> s_67;
+  s_63 -> s_61 [
+    label="yield";
+    color = red;
+  ];
+  s_67 -> s_61 [
+    label="yield";
+    color = red;
+  ];
+  s_61 -> m_69 [
+    label="return";
+    color = blue;
+  ];
+  s_72 -> s_72_7;
+  s_72_7 -> c_73;
+  c_73 -> s_74_3;
+  s_74_3 -> s_74_2;
+  s_74_2 -> s_75;
+  s_75 -> case_75;
+  case_75 -> s_75_3 [
+    label="Y";
+  ];
+  s_75_3 -> s_75_2;
+  case_75 -> case_76 [
+    label="N";
+  ];
+  case_76 -> s_76 [
+    label="Y";
+  ];
+  s_76 -> s_77;
+  s_77 -> s_77_3;
+  s_77_3 -> for_77;
+  for_77 -> s_77_4 [
+    label="next";
+  ];
+  s_77_4 -> s_78_2;
+  s_78_2 -> s_78_3;
+  s_78_3 -> s_78;
+  s_78 -> if_78;
+  if_78 -> s_78_4 [
+    label="Y";
+  ];
+  s_78_4 -> s_79_2;
+  s_79_2 -> s_79;
+  if_78 -> s_77_3 [
+    label="for";
+    style = dashed;
+  ];
+  for_77 -> s_82_3 [
+    label="end";
+  ];
+  s_82_3 -> s_82_2;
+  s_82_2 -> s_82;
+  s_75_2 -> s_74 [
+    label="yield";
+    color = red;
+  ];
+  s_79 -> s_74 [
+    label="yield";
+    color = red;
+  ];
+  s_82 -> s_74 [
+    label="yield";
+    color = red;
+  ];
+  s_74 -> m_85 [
+    label="return";
+    color = blue;
+  ];
+  s_88 -> s_88_7;
+  s_88_7 -> c_89;
+  c_89 -> s_90_3;
+  s_90_3 -> s_90_2;
+  s_90_2 -> s_91;
+  s_91 -> case_91;
+  case_91 -> s_91_2 [
+    label="Y";
+  ];
+  s_91_2 -> s_92_2;
+  s_92_2 -> s_92;
+  s_92 -> s_93;
+  s_93 -> case_93;
+  case_93 -> s_93_2 [
+    label="Y";
+  ];
+  s_93_2 -> s_93_4;
+  s_93_4 -> s_93_8;
+  s_93_8 -> s_93_3;
+  case_93 -> case_94 [
+    label="N";
+  ];
+  case_94 -> s_94 [
+    label="Y";
+  ];
+  s_94 -> s_94_3;
+  s_94_3 -> s_94_7;
+  s_94_7 -> s_94_2;
+  s_93_3 -> s_96_2;
+  s_94_2 -> s_96_2;
+  s_92 -> s_96_2;
+  s_96_2 -> s_96;
+  case_91 -> case_98 [
+    label="N";
+  ];
+  case_98 -> s_98_2 [
+    label="Y";
+  ];
+  s_98_2 -> s_98;
+  s_96 -> s_90 [
+    label="yield";
+    color = red;
+  ];
+  s_98 -> s_90 [
+    label="yield";
+    color = red;
+  ];
+  s_90 -> m_100 [
+    label="return";
+    color = blue;
+  ];
+  s_104 -> s_104_5;
+  s_104_5 -> c_105;
+  c_105 -> s_106_2;
+  s_106_2 -> s_106;
+  s_106 -> s_107_2 [
+    label="case";
+  ];
+  s_106 -> s_107_3 [
+    label="case";
+  ];
+  s_107_2 -> s_107;
+  s_107_3 -> s_107;
+  s_107 -> s_107_4;
+  s_107_4 -> s_107_6;
+  s_107_6 -> s_107_10;
+  s_107_10 -> s_107_5;
+  s_106 -> s_108_2 [
+    label="case";
+  ];
+  s_108_2 -> s_108;
+  s_108 -> s_108_3;
+  s_108_3 -> s_109;
+  s_109 -> s_109_3;
+  s_109_3 -> s_109_7;
+  s_109_7 -> s_109_2;
+  s_106 -> s_111 [
+    label="default";
+  ];
+  s_111 -> s_111_2;
+  s_111_2 -> s_111_4;
+  s_111_4 -> s_111_8;
+  s_111_8 -> s_111_3;
+  s_107_5 -> s_113;
+  s_109_2 -> s_113;
+  s_111_3 -> s_113;
+  s_113 -> s_113_3;
+  s_113_3 -> s_113_7;
+  s_113_7 -> s_113_2;
+  s_113_2 -> m_114;
+  s_116 -> s_116_6;
+  s_116_6 -> c_117;
+  c_117 -> s_118;
+  s_118 -> s_118_6;
+  s_118_6 -> s_118_5;
+  s_118_5 -> s_119_2 [
+    label="case";
+  ];
+  s_118_5 -> s_119_3 [
+    label="case";
+  ];
+  s_119_2 -> s_119;
+  s_119_3 -> s_119;
+  s_119 -> s_119_5;
+  s_119_5 -> s_119_4;
+  s_118_5 -> s_120_2 [
+    label="case";
+  ];
+  s_120_2 -> s_120;
+  s_120 -> s_120_3;
+  s_120_3 -> s_121;
+  s_121 -> s_121_6;
+  s_121_6 -> s_121_7;
+  s_121_7 -> s_121_5;
+  s_121_5 -> s_121_3;
+  s_121_3 -> s_122_2;
+  s_122_2 -> s_122;
+  s_118_5 -> s_124 [
+    label="default";
+  ];
+  s_124 -> s_124_3;
+  s_124_3 -> s_124_2;
+  s_119_4 -> s_118_3 [
+    label="yield";
+    color = red;
+  ];
+  s_122 -> s_118_3 [
+    label="yield";
+    color = red;
+  ];
+  s_124_2 -> s_118_3 [
+    label="yield";
+    color = red;
+  ];
+  s_118_3 -> s_126_2;
+  s_126_2 -> s_126;
+  s_126 -> m_127 [
+    label="return";
+    color = blue;
+  ];
+
+  subgraph cluster_m_17 {
+    label="method testArrowStatement";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_17; s_17_5; c_18; s_19; s_19_2; case_20; s_20; s_20_2; s_20_3; s_20_4; s_20_5; s_20_9; case_21; s_21; s_21_2; s_22; s_22_2; s_22_3; s_22_7; if_23; s_23; s_23_2; s_23_3; s_23_4; s_24; s_26; s_26_2; s_26_3; s_26_7; case_28; s_28; s_28_2; s_28_3; s_28_5; case_29; s_29; s_29_2; s_29_3; s_29_7; s_31; s_31_2; s_31_3; s_31_7; m_32;
+  }
+  subgraph cluster_m_35 {
+    label="method testArrowStatementNoDefault";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_35; s_35_6; c_36; s_37; s_37_2; case_38; s_38; s_38_2; s_38_3; s_38_4; s_38_8; case_39; s_39; s_39_2; s_39_3; s_39_4; s_39_5; s_39_9; s_41; s_41_2; s_41_3; s_41_7; m_42;
+  }
+  subgraph cluster_m_45 {
+    label="method testArrowExpression";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_45; s_45_5; c_46; s_47; s_47_2; s_47_4; s_47_5; case_48; s_48; s_48_2; s_48_3; s_48_4; case_49; s_49; s_49_2; s_50; s_50_2; s_50_4; s_50_5; s_50_6; s_51; s_51_2; case_53; s_53; s_53_2; s_53_4; s_53_5; s_53_6; s_55; s_55_2; m_56;
+  }
+  subgraph cluster_m_59 {
+    label="method testYieldExpression";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_59; s_59_7; c_60; s_61; s_61_2; s_61_3; case_62; s_62; s_63; s_63_2; case_64; s_64; case_65; s_65; s_66; s_66_3; s_66_5; s_67; s_67_2; m_69;
+  }
+  subgraph cluster_m_72 {
+    label="method testYieldFromLoop";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_72; s_72_7; c_73; s_74; s_74_2; s_74_3; case_75; s_75; s_75_2; s_75_3; case_76; s_76; for_77; s_77; s_77_3; s_77_4; if_78; s_78; s_78_2; s_78_3; s_78_4; s_79; s_79_2; s_82; s_82_2; s_82_3; m_85;
+  }
+  subgraph cluster_m_88 {
+    label="method testNestedSwitch";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_88; s_88_7; c_89; s_90; s_90_2; s_90_3; case_91; s_91; s_91_2; s_92; s_92_2; case_93; s_93; s_93_2; s_93_3; s_93_4; s_93_8; case_94; s_94; s_94_2; s_94_3; s_94_7; s_96; s_96_2; case_98; s_98; s_98_2; m_100;
+  }
+  subgraph cluster_m_104 {
+    label="method testCentralArrowStatement";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_104; s_104_5; c_105; s_106; s_106_2; s_107; s_107_2; s_107_3; s_107_4; s_107_5; s_107_6; s_107_10; s_108; s_108_2; s_108_3; s_109; s_109_2; s_109_3; s_109_7; s_111; s_111_2; s_111_3; s_111_4; s_111_8; s_113; s_113_2; s_113_3; s_113_7; m_114;
+  }
+  subgraph cluster_m_116 {
+    label="method testCentralArrowExpression";
+    labeljust = "l";
+    ranksep = 0.5;
+    pencolor = transparent;
+    s_116; s_116_6; c_117; s_118; s_118_3; s_118_5; s_118_6; s_119; s_119_2; s_119_3; s_119_4; s_119_5; s_120; s_120_2; s_120_3; s_121; s_121_3; s_121_5; s_121_6; s_121_7; s_122; s_122_2; s_124; s_124_2; s_124_3; s_126; s_126_2; m_127;
+  }
+}
+

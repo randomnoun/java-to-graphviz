@@ -9,40 +9,36 @@ digraph G_18 {
   bgcolor = transparent;
   fontname = "Handlee";
   compound = true;
-  s_212 [
-    class = "expressionStatement";
-    label = "";
+  case_206 [
+    class = "switchCase";
+    label = " case ?";
     fillcolor = white;
-    color = transparent;
-    fontcolor = transparent;
-    style = unset;
-  ];
-  s_213 [
-    class = "expressionStatement";
-    label = "order some donuts";
-    fillcolor = white;
-    shape = oval;
-    color = blue;
-    fontcolor = blue;
+    shape = diamond;
     style = filled;
   ];
-  s_214 [
-    class = "expressionStatement";
-    label = "";
+  s_208_2 [
+    class = "methodInvocation";
+    label = "println()";
     fillcolor = white;
-    color = transparent;
-    fontcolor = transparent;
-    style = unset;
+    style = filled;
   ];
-  s_212 -> s_213;
-  s_213 -> s_214;
+  s_212_2 [
+    class = "methodInvocation";
+    label = "println()";
+    fillcolor = white;
+    style = filled;
+  ];
+  case_206 -> s_208_2 [
+    label="N";
+  ];
+  case_206 -> s_212_2 [
+    label="Y";
+    color = red;
+  ];
+  s_208_2 -> s_212_2 [
+    label="yield";
+    color = red;
+  ];
 
-  subgraph cluster_m_211 {
-    label="method example2";
-    labeljust = "l";
-    ranksep = 0.5;
-    pencolor = transparent;
-    s_212; s_213; s_214;
-  }
 }
 
