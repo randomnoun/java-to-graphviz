@@ -58,7 +58,7 @@ public class JavaToGraphviz {
     
     // options
     Map<String, String> options; // @TODO enum -> string 
-    int astParserLevel = JLS17;
+    int astParserLevel = JLS25;
     String format = "dot";
     String baseCssUrl = "JavaToGraphviz-base.css";
     List<String> userCssUrls = null;
@@ -112,15 +112,19 @@ public class JavaToGraphviz {
     public static final int JLS15 = AST.JLS15; // 15;
 
     /** Java Language Specification, Java SE 16 Edition (JLS16). Java SE 16 (aka JDK 16). */
+    @SuppressWarnings("deprecation")
     public static final int JLS16 = AST.JLS16; // 16;
 
     /** Java Language Specification, Java SE 17 Edition (JLS17). Java SE 17 (aka JDK 17). */
+    @SuppressWarnings("deprecation")
     public static final int JLS17 = AST.JLS17; // 17;
 
     /** Java Language Specification, Java SE 18 Edition (JLS18). Java SE 18 (aka JDK 18). */
+    @SuppressWarnings("deprecation")
     public static final int JLS18 = AST.JLS18; // 18;
 
     /** Java Language Specification, Java SE 19 Edition (JLS19). Java SE 19 (aka JDK 19). */
+    @SuppressWarnings("deprecation")
     public static final int JLS19 = AST.JLS19; // 19;
 
     /** Java Language Specification, Java SE 20 Edition (JLS20). Java SE 20 (aka JDK 20). */
@@ -128,6 +132,21 @@ public class JavaToGraphviz {
 
     /** Java Language Specification, Java SE 21 Edition (JLS21). Java SE 21 (aka JDK 21). */
     public static final int JLS21 = AST.JLS21; // 21;
+
+    /** Java Language Specification, Java SE 22 Edition (JLS22). Java SE 22 (aka JDK 22). */
+    public static final int JLS22 = AST.JLS22; // 22;
+
+    /** Java Language Specification, Java SE 23 Edition (JLS23). Java SE 23 (aka JDK 23). */
+    public static final int JLS23 = AST.JLS23; // 23;
+
+    /** Java Language Specification, Java SE 24 Edition (JLS24). Java SE 24 (aka JDK 24). */
+    public static final int JLS24 = AST.JLS24; // 24;
+
+    /** Java Language Specification, Java SE 25 Edition (JLS25). Java SE 25 (aka JDK 25). */
+    public static final int JLS25 = AST.JLS25; // 25;
+
+    /** Java Language Specification, Java SE 26 Edition (JLS26). Java SE 26 (aka JDK 26). */
+    public static final int JLS26 = AST.JLS26; // 26;
 
     
     // see https://stackoverflow.com/questions/47146706/how-do-i-associate-svg-elements-generated-by-graphviz-to-elements-in-the-dot-sou
@@ -367,6 +386,16 @@ public class JavaToGraphviz {
                 astParserLevel = JLS20; break;
             case "21":
                 astParserLevel = JLS21; break;
+            case "22":
+                astParserLevel = JLS22; break;
+            case "23":
+                astParserLevel = JLS23; break;
+            case "24":
+                astParserLevel = JLS24; break;
+            case "25":
+                astParserLevel = JLS25; break;
+            case "26":
+                astParserLevel = JLS26; break;
             default:
                 throw new IllegalArgumentException("Unknown source version '" + sourceVersion + "'");
         }

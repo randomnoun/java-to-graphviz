@@ -57,7 +57,7 @@
         <dependency>
           <groupId>org.eclipse.jdt</groupId>
           <artifactId>org.eclipse.jdt.core.manipulation</artifactId>
-          <version>1.15.0</version>
+          <version>1.26.0</version>
         </dependency>
        
         <dependency>
@@ -165,6 +165,9 @@
                     <configuration>
                         <source>${jdk.version}</source>
                         <target>${jdk.version}</target>
+                        <!-- the test sources include samples of newer language features that we need to be able to parse -->
+                        <testSource>${jdk.test.version}</testSource>
+                        <testTarget>${jdk.test.version}</testTarget>
                         <encoding>UTF-8</encoding>
                     </configuration>
                 </plugin>
@@ -183,7 +186,10 @@
     
     
     <properties>
-        <jdk.version>17</jdk.version>
+        <!-- eclipse jdt requires java 21 or later to run -->
+        <jdk.version>21</jdk.version>
+        <!-- the version the test inputs are compiled with; they use java 22-25 syntax e.g. unnamed variables, flexible constructor bodies -->
+        <jdk.test.version>25</jdk.test.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <graalvm.version>20.3.0</graalvm.version>
         <compiler.dir>${project.build.directory}/compiler</compiler.dir>

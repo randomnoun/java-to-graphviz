@@ -17,6 +17,7 @@ import org.eclipse.jdt.core.dom.CatchClause;
 import org.eclipse.jdt.core.dom.CompilationUnit;
 import org.eclipse.jdt.core.dom.EnumDeclaration;
 import org.eclipse.jdt.core.dom.Expression;
+import org.eclipse.jdt.core.dom.ImplicitTypeDeclaration;
 import org.eclipse.jdt.core.dom.Initializer;
 import org.eclipse.jdt.core.dom.MethodDeclaration;
 import org.eclipse.jdt.core.dom.RecordDeclaration;
@@ -475,6 +476,7 @@ public class AstToDagVisitor extends ASTVisitor {
             node instanceof TypeDeclaration ||
             node instanceof EnumDeclaration ||
             node instanceof RecordDeclaration ||
+            node instanceof ImplicitTypeDeclaration || // the class that contains everything in a compact source file
             node instanceof Initializer ||
             node instanceof AnonymousClassDeclaration
             ) {

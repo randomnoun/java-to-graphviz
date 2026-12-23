@@ -183,6 +183,13 @@ node.castExpression { gv-labelFormat: "cast ${type}"; }
 node.instanceofExpression { gv-labelFormat: "instanceof ${type}"; }
 node.patternInstanceofExpression { gv-labelFormat: "instanceof ${type}"; } /* ${type} includes the pattern variable */
 
+/* patterns in switch cases; ${type} is the text of the entire pattern e.g. "String s" or "Point(int x, int y)" */
+node.typePattern,
+node.recordPattern,
+node.eitherOrMultiPattern,
+node.nullPattern { gv-labelFormat: "${type}"; }
+edge.patternGuard { gv-labelFormat: "when"; }
+
 /* creation-ish */
 
 node.variableDeclarationFragment { gv-labelFormat: "${type} ${variableName}"; }

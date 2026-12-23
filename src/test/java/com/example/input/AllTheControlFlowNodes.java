@@ -272,6 +272,17 @@ public class AllTheControlFlowNodes {
             }
         }
 
+        // gv-graph
+        {
+            Object o = "text";
+            switch (o) {
+                case String s when s.isEmpty() -> println();
+                case String s -> println(s);
+                default -> println(i);
+            }
+            after();
+        }
+
         // gv-endgraph
         
         // there's more than this of course

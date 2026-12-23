@@ -16,6 +16,7 @@ import org.eclipse.jdt.core.dom.AssertStatement;
 import org.eclipse.jdt.core.dom.Assignment;
 import org.eclipse.jdt.core.dom.BooleanLiteral;
 import org.eclipse.jdt.core.dom.BreakStatement;
+import org.eclipse.jdt.core.dom.CaseDefaultExpression;
 import org.eclipse.jdt.core.dom.CastExpression;
 import org.eclipse.jdt.core.dom.CatchClause;
 import org.eclipse.jdt.core.dom.CharacterLiteral;
@@ -31,7 +32,9 @@ import org.eclipse.jdt.core.dom.Expression;
 import org.eclipse.jdt.core.dom.ExpressionStatement;
 import org.eclipse.jdt.core.dom.FieldAccess;
 import org.eclipse.jdt.core.dom.ForStatement;
+import org.eclipse.jdt.core.dom.GuardedPattern;
 import org.eclipse.jdt.core.dom.IfStatement;
+import org.eclipse.jdt.core.dom.ImplicitTypeDeclaration;
 import org.eclipse.jdt.core.dom.InfixExpression;
 import org.eclipse.jdt.core.dom.InfixExpression.Operator;
 import org.eclipse.jdt.core.dom.Initializer;
@@ -130,7 +133,8 @@ public class ControlFlowEdger {
 	    // guess most of these can contain expressions as well. argh.
 	    if (node.type.equals("TypeDeclaration") ||
 	        node.type.equals("EnumDeclaration") ||
-	        node.type.equals("RecordDeclaration")) {
+	        node.type.equals("RecordDeclaration") ||
+	        node.type.equals("ImplicitTypeDeclaration")) {
 	        return addTypeDeclarationEdges(dag, node, scope);
 	        
 	    } else if (node.type.equals("TypeDeclarationStatement")) {
@@ -309,6 +313,10 @@ public class ControlFlowEdger {
         if (td instanceof EnumDeclaration) {
             typeNode.classes.add("enum");
             typeNode.gvAttributes.put("className", td.getName().toString());
+        } else if (td instanceof ImplicitTypeDeclaration) {
+            // the class that the compiler makes up for a compact source file. It has no name.
+            typeNode.classes.add("class");
+            typeNode.classes.add("implicit");
         } else if (td instanceof RecordDeclaration) {
             typeNode.classes.add("record");
             typeNode.gvAttributes.put("className", td.getName().toString());
@@ -1129,7 +1137,7 @@ public class ControlFlowEdger {
                 if (c.type.equals("SwitchCase")) {
                     SwitchCase sc = (SwitchCase) c.astNode;
                     List<DagNode> exprDags = getCaseExpressionDags(c, sc);
-                    boolean isDefaultCase = sc.isDefault();
+                    boolean isDefaultCase = isDefaultLabel(sc);
                     ruleCase = isRuleCase(sc);
                     c.classes.add("centralSwitch");
 
@@ -1301,7 +1309,14 @@ public class ControlFlowEdger {
         } else {
             expressions = sc.getExpression() == null ? Collections.emptyList() : Collections.singletonList(sc.getExpression());
         }
-        return getDagChildren(caseDag.children, expressions, null);
+        List<DagNode> result = new ArrayList<>();
+        for (DagNode d : getDagChildren(caseDag.children, expressions, null)) {
+            // the 'default' in 'case null, default' is a pseudo-expression, and isn't evaluated
+            if (!(d.astNode instanceof CaseDefaultExpression)) {
+                result.add(d);
+            }
+        }
+        return result;
     }
 
     /** Adds the edges for a statement within a switch.
@@ -1325,7 +1340,24 @@ public class ControlFlowEdger {
         return addEdges(dag, c, scope);
     }
 
+    /** Does this case include the default; either as 'default', or as the 'default' in 'case null, default'  */
+    @SuppressWarnings("deprecation")
+    private boolean isDefaultLabel(SwitchCase sc) {
+        if (sc.isDefault()) {
+            return true;
+        }
+        if (sc.getAST().apiLevel() >= AST.JLS14) {
+            for (Object e : sc.expressions()) {
+                if (e instanceof CaseDefaultExpression) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     /** Is this a rule-style case ( case x -> ... ) as opposed to the old-style ( case x: ... ) */
+    @SuppressWarnings("deprecation")
     private boolean isRuleCase(SwitchCase sc) {
         return sc.getAST().apiLevel() >= AST.JLS14 && sc.isSwitchLabeledRule();
     }
@@ -1488,6 +1520,15 @@ public class ControlFlowEdger {
 
         } else if (node.type.equals("PatternInstanceofExpression")) {
             return addPatternInstanceofExpressionEdges(dag, node, scope);
+
+        } else if (node.type.equals("TypePattern") ||
+            node.type.equals("RecordPattern") ||
+            node.type.equals("EitherOrMultiPattern") ||
+            node.type.equals("NullPattern")) {
+            return addPatternEdges(dag, node, scope);
+
+        } else if (node.type.equals("GuardedPattern")) {
+            return addGuardedPatternEdges(dag, node, scope);
             
             
         } else {
@@ -2135,6 +2176,39 @@ public class ControlFlowEdger {
         Rejigger rejigger = hoistNode(dag, node, expressionDag);
         List<ExitEdge> prevNodes = addExpressionEdges(dag, expressionDag, scope);
         prevNodes = rejigger.unhoistNode(dag, prevNodes);
+        return prevNodes;
+    }
+
+    // a pattern in a case label e.g. 'String s', 'Point(int x, int y)', 'Red _, Green _'
+    // Matching a pattern is a single test, so these are drawn as a single node, labelled with the pattern.
+    // ( the variables the pattern declares are not evaluated, so don't have any edges )
+    private List<ExitEdge> addPatternEdges(Dag dag, DagNode node, LexicalScope scope) {
+        node.gvAttributes.put("type", node.astNode.toString());
+        node.classes.add("pattern");
+
+        ExitEdge e = new ExitEdge();
+        e.n1 = node;
+        return Collections.singletonList(e);
+    }
+
+    // a pattern with a guard e.g. 'String s when s.length() > 3'
+    // The pattern is matched first, and then the guard is evaluated if that matches.
+    // The GuardedPattern node itself isn't drawn ( like a ParenthesizedExpression ); the edge between the
+    // pattern and the guard has a 'patternGuard' class instead.
+    private List<ExitEdge> addGuardedPatternEdges(Dag dag, DagNode node, LexicalScope scope) {
+        GuardedPattern gp = (GuardedPattern) node.astNode;
+        DagNode patternDag = getDagChild(node.children, gp.getPattern(), null);
+        DagNode guardDag = getDagChild(node.children, gp.getExpression(), null);
+
+        Rejigger rejigger = hoistNode(dag, node, patternDag);
+        List<ExitEdge> prevNodes = addExpressionEdges(dag, patternDag, scope);
+        for (ExitEdge e : prevNodes) {
+            e.n2 = guardDag;
+            e.classes.add("patternGuard");
+            addEdge(e);
+        }
+        prevNodes = addExpressionEdges(dag, guardDag, scope);
+        rejigger.unhoistNode(dag, null);
         return prevNodes;
     }
 
