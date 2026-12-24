@@ -3,7 +3,7 @@
 // ( which is quite appropriate, as this is about the class system )
 //
 // There's no package declaration either ( compact source files can't have one ), so the class that
-// gets made up for this file ends up in the unnamed package, whichever directory the file is in.
+// gets made up for this file is in the unnamed package, and the file lives at the root of the source tree.
 
 // gv-style: { @import "JavaToGraphviz.css"; }
 

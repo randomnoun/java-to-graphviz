@@ -84,7 +84,7 @@ public class JavaToGraphvizTest {
         testStatement("com.example.input.Java17Expressions");
         testStatement("com.example.input.UnnamedVariables");
         testStatement("com.example.input.FlexibleConstructor");
-        testStatement("com.example.input.ImplicitClass");
+        testStatement("ImplicitClass"); // no package, so it's at the root of src/test/java
     }
     
     public void testStatement(String className) throws IOException {
