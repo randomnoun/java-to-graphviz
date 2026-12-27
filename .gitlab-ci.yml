@@ -1,0 +1,9 @@
+# GitLab CI for java-to-graphviz. The pipeline ( build, snapshot deploys, and the manual release jobs )
+# is in the shared template; see the comments at the top of that file for the CI/CD variables it needs.
+#
+# The only project-specific part of the build is the pom.
+
+include:
+  - project: 'randomnoun/randomnoun-gitlab-ci-template'
+    ref: main
+    file: '/java/.gitlab-ci-template.yml'
