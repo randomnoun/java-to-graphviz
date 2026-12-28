@@ -1,9 +1,14 @@
 # GitLab CI for java-to-graphviz. The pipeline ( build, snapshot deploys, and the manual release jobs )
 # is in the shared template; see the comments at the top of that file for the CI/CD variables it needs.
 #
-# The only project-specific part of the build is the pom.
+# The only project-specific part of the build is the pom, and which artifacts get published where.
 
 include:
   - project: 'randomnoun/randomnoun-gitlab-ci-template'
     ref: main
     file: '/java/.gitlab-ci-template.yml'
+
+variables:
+  # the shaded executable jar ( -cli.jar ) is 35MB+, which is most of maven central's monthly publishing limit, so it only goes to github.
+  # the template's default for both is just the jar, sources and javadoc.
+  GITHUB_ARTIFACT_SPECS: "jar:.jar: jar:-sources.jar:sources jar:-javadoc.jar:javadoc jar:-cli.jar:cli"

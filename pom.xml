@@ -28,6 +28,11 @@
             <groupId>com.randomnoun.common</groupId>
             <artifactId>common-public</artifactId>
             <version>1.0.37</version>
+            <exclusions>
+                <!-- common-public pulls in jessop, which pulls in the graalvm javascript engine ( ~30MB, and not used here );
+                     without this the shaded -cli.jar doubles in size, and central's monthly publishing limit is only about 80MB -->
+                <exclusion><groupId>com.randomnoun.common</groupId><artifactId>jessop</artifactId></exclusion>
+            </exclusions>
         </dependency>
         
         <dependency>
