@@ -507,7 +507,11 @@ there are multiple passes of the CSS.
 
 # CLI
 
-The java-to-graphviz-cli.jar can be used to generate diagrams from a command line. There's a few options you can supply:
+The java-to-graphviz-cli.jar can be used to generate diagrams from a command line. 
+
+You'll need to build this yourself or download from the github releases page; maven central has recently added an 80MB monthly cap on artifacts so won't be publishing the all-in-one JAR there unless that gets lifted.  
+
+There's a few options you can supply:
 
 <pre>C:\>java -jar java-to-graphviz-cli.jar
 Usage:
