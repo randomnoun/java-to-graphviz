@@ -1,6 +1,6 @@
 package com.randomnoun.build.javaToGraphviz;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -13,8 +13,8 @@ import java.util.Map;
 import java.util.Properties;
 
 import org.apache.log4j.Logger;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 import com.randomnoun.common.ProcessUtil;
 import com.randomnoun.common.ProcessUtil.ProcessException;
@@ -22,12 +22,12 @@ import com.randomnoun.common.StreamUtil;
 import com.randomnoun.common.Text;
 import com.randomnoun.common.log4j.Log4jCliConfiguration;
 
-public class JavaToGraphvizTest2 {
+public class JavaToGraphviz2Test {
 
     private static boolean WRITE_EXPECTED_OUTPUT = true;
     private static boolean WRITE_EXPECTED_OUTPUT_PNG = true;
     
-    @BeforeClass 
+    @BeforeAll 
     public static void beforeAllTestMethods() {
         Log4jCliConfiguration lcc = new Log4jCliConfiguration();
         Properties props = new Properties();
@@ -42,7 +42,7 @@ public class JavaToGraphvizTest2 {
     }
     
     public void testStatement(String className) throws IOException {
-        Logger logger = Logger.getLogger(JavaToGraphvizTest2.class);
+        Logger logger = Logger.getLogger(JavaToGraphviz2Test.class);
         logger.info(className);
         
         // create 4 diagrams
@@ -115,7 +115,7 @@ public class JavaToGraphvizTest2 {
                     fis = new FileInputStream(tf);
                     String expected = new String(StreamUtil.getByteArray(fis));
                     fis.close();
-                    assertEquals("difference in " + className + "-" + idx + suffix + ".dot", expected, sw.toString());
+                    assertEquals(expected, sw.toString(), "difference in " + className + "-" + idx + suffix + ".dot");
                     idx++;
                 }
                 if (WRITE_EXPECTED_OUTPUT_PNG) {
@@ -152,7 +152,7 @@ public class JavaToGraphvizTest2 {
     }
     
     public void testDom(String className) throws IOException {
-        Logger logger = Logger.getLogger(JavaToGraphvizTest2.class);
+        Logger logger = Logger.getLogger(JavaToGraphviz2Test.class);
         logger.info(className);
         
         // create 2 files, with and without css applied

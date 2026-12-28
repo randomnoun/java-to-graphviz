@@ -1,6 +1,6 @@
 package com.randomnoun.build.javaToGraphviz;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -12,8 +12,8 @@ import java.util.Map;
 import java.util.Properties;
 
 import org.apache.log4j.Logger;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 import com.randomnoun.common.ProcessUtil;
 import com.randomnoun.common.ProcessUtil.ProcessException;
@@ -26,7 +26,7 @@ public class JavaToGraphvizTest {
     private static boolean WRITE_EXPECTED_OUTPUT = false;
     private static boolean WRITE_EXPECTED_OUTPUT_PNG = false;
     
-    @BeforeClass 
+    @BeforeAll 
     public static void beforeAllTestMethods() {
         Log4jCliConfiguration lcc = new Log4jCliConfiguration();
         Properties props = new Properties();
@@ -138,7 +138,7 @@ public class JavaToGraphvizTest {
                     fis = new FileInputStream(tf);
                     String expected = new String(StreamUtil.getByteArray(fis));
                     fis.close();
-                    assertEquals("difference in " + className + "-" + idx + suffix + ".dot", expected.trim(), sw.toString().trim());
+                    assertEquals(expected.trim(), sw.toString().trim(), "difference in " + className + "-" + idx + suffix + ".dot");
                     idx++;
                 }
                 if (WRITE_EXPECTED_OUTPUT_PNG) {
@@ -218,7 +218,7 @@ public class JavaToGraphvizTest {
                     fis = new FileInputStream(tf);
                     String expected = new String(StreamUtil.getByteArray(fis));
                     fis.close();
-                    assertEquals("difference in " + className + "-" + idx + suffix + ".dom", expected.trim(), sw.toString().trim());
+                    assertEquals(expected.trim(), sw.toString().trim(), "difference in " + className + "-" + idx + suffix + ".dom");
                     idx++;
                 }
                 if (hasNext) { logger.info("==========================="); }
